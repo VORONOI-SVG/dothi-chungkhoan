@@ -2,8 +2,12 @@ name: Update Vietnamese Stock Data
 
 on:
   schedule:
-    # 10:30 UTC = 17:30 giờ Việt Nam (sau khi HOSE đóng cửa 14:45), thứ 2 - thứ 6
-    - cron: '30 10 * * 1-5'
+    # GitHub hay chạy cron TRỄ nhiều giờ, nhất là đúng phút 00 và 30 mỗi giờ (lúc nhiều workflow cùng chạy).
+    # Nên đặt 3 mốc, đều lệch khỏi phút 00/30, trong ngày thứ 2 - thứ 6. Chạy dư không sao:
+    # nếu không có dữ liệu mới thì bước commit tự bỏ qua, không tạo commit thừa.
+    - cron: '47 8 * * 1-5'    # 08:47 UTC = 15:47 giờ VN (sau khi HOSE đóng cửa 14:45)
+    - cron: '17 10 * * 1-5'   # 10:17 UTC = 17:17 giờ VN
+    - cron: '43 12 * * 1-5'   # 12:43 UTC = 19:43 giờ VN (dự phòng khi Yahoo cập nhật chậm)
   workflow_dispatch:
 
 permissions:
@@ -31,6 +35,36 @@ jobs:
 
       - name: Fetch stock data
         run: python scripts/fetch_data.py
+
+      # Ghi vào log ngày nến cuối của các mã, để biết lỗi trễ là do Yahoo hay do giờ chạy
+      - name: Report latest data dates
+        run: |
+          python - <<'PY'
+          import glob, json, os, datetime, collections
+          cnt, bad = collections.Counter(), 0
+          show = {}
+          for f in glob.glob('data/*.json'):
+              t = os.path.basename(f)[:-5]
+              if t in ('manifest', 'screener'):
+                  continue
+              try:
+                  j = json.load(open(f, encoding='utf-8'))
+                  rows = j if isinstance(j, list) else j.get('candles', [])
+                  d = rows[-1][0]
+                  if isinstance(d, (int, float)):
+                      d = datetime.datetime.fromtimestamp(d, datetime.timezone.utc).strftime('%Y-%m-%d')
+                  d = str(d)[:10]
+                  cnt[d] += 1
+                  if t in ('VND', 'VCB', 'FPT', 'HPG', 'TCH'):
+                      show[t] = d
+              except Exception:
+                  bad += 1
+          now = datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=7)
+          print('Gio VN luc chay :', now.strftime('%Y-%m-%d %H:%M'))
+          print('Ngay nen cuoi (so ma):', dict(sorted(cnt.items(), reverse=True)[:5]))
+          print('Mot so ma          :', show)
+          print('File loi/khong doc :', bad)
+          PY
 
       - name: Build screener index
         run: python scripts/build_screener.py
