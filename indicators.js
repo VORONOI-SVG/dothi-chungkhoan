@@ -3,6 +3,7 @@
      Panel 1: Vortex Oscillator (Pine v3)
      Panel 2: AIR Vortex ADX
      Panel 3: Klinger Oscillator (+ Donchian + phân kỳ)
+   (Panel 2 và 3 đã gộp: AIR Vortex ADX dạng thanh mảnh + Klinger vẽ chung một khung)
    Dùng biến toàn cục từ index.html: mainChart, candleSeries, LightweightCharts
    Hook: renderIndicators(candles, fullCandles)
    ══════════════════════════════════════════════════════════════════ */
@@ -19,10 +20,11 @@ const CFG = {
   priceScaleWidth: MOBILE ? 56 : 72,      // bề rộng trục giá, giữ các panel thẳng hàng
   showMainTimeAxis: false,                // false: chỉ panel cuối hiện trục thời gian
   vo:  { s: 6, l: 27, l2: 72, l3: 234, f1: 3, f2: 2, f3: 4, micro: 6 },
-  air: { length: 34, smoothing: 9, atrMult: 1.0, pipMult: 0.25, pct: 17, thr: 0.2, rsiLen: 14, rsiThr: 6 },
+  air: { length: 34, smoothing: 9, atrMult: 1.0, pipMult: 0.25, pct: 17, thr: 0.2, rsiLen: 14, rsiThr: 6,
+         stickMax: 3 },            // bề dày tối đa (px) của thanh ADX; muốn đậm như cột thì đặt 12, muốn mảnh hơn đặt 1
   kvo: { fast: 34, slow: 55, sig: 13, dcLen: 55, dcBand: 8, pivL: 5, pivR: 5, divMin: 5, divMax: 60 },
   dctm: { hi: 80, mid: 60, color: '#00bcd4', colorHi: '#ffeb3b' },   // DC Trend Meter: mức tham chiếu 80/60; trên 80 đường đổi sang colorHi
-  equalSplit: true,                // true: khung nến + 3 panel chia đều 4 phần bằng nhau (cho đến khi bạn tự kéo thanh chia)
+  equalSplit: true,                // true: khung nến + 2 panel chia đều 3 phần bằng nhau (cho đến khi bạn tự kéo thanh chia)
 };
 
 const NONE = 'rgba(0,0,0,0)';
@@ -323,11 +325,46 @@ function mkChart(el, showTime) {
 }
 const LINE = { priceLineVisible: false, lastValueVisible: false, crosshairMarkerVisible: false };
 
+/* Series tùy biến: histogram dạng THANH MẢNH (kiểu "Histogram" của TradingView, không phải "Columns" to bản).
+   Thư viện không có sẵn kiểu này nên tự vẽ từng thanh từ mức 0 lên giá trị, màu theo từng nến. */
+function makeStickView() {
+  let data = null, opts = null;
+  const renderer = {
+    draw(target, priceToY) {
+      target.useBitmapCoordinateSpace(({ context: ctx, horizontalPixelRatio: hr, verticalPixelRatio: vr }) => {
+        if (!data || !data.visibleRange || !data.bars.length) return;
+        const y0 = priceToY(0);
+        if (y0 == null) return;
+        const wMedia = Math.min(opts.maxWidth, Math.max(opts.minWidth, data.barSpacing * opts.widthRatio));
+        const w = Math.max(1, Math.round(wMedia * hr));
+        const from = Math.max(0, data.visibleRange.from), to = Math.min(data.bars.length - 1, data.visibleRange.to);
+        for (let k = from; k <= to; k++) {
+          const b = data.bars[k], d = b.originalData, color = b.barColor;   // màu của từng nến thư viện đưa qua barColor
+          if (d.value == null || !color || color === NONE) continue;
+          const y = priceToY(d.value);
+          if (y == null) continue;
+          const ya = Math.round(y0 * vr), yb = Math.round(y * vr);
+          ctx.fillStyle = color;
+          ctx.fillRect(Math.round(b.x * hr - w / 2), Math.min(ya, yb), w, Math.max(1, Math.abs(yb - ya)));
+        }
+      });
+    },
+  };
+  return {
+    renderer: () => renderer,
+    update: (d, o) => { data = d; opts = o; },
+    priceValueBuilder: p => [0, p.value],
+    isWhitespace: d => d.value === undefined || d.value === null,
+    defaultOptions: () => ({ minWidth: 1, maxWidth: CFG.air.stickMax, widthRatio: 0.3 }),
+  };
+}
+const AIR_SCALE = () => ({ priceRange: { minValue: 0, maxValue: 1 } });   // thang ADX cố định 0–1
+
 function build() {
   if (typeof LightweightCharts === 'undefined' || typeof mainChart === 'undefined' || !mainChart) return;
   injectCSS();
   let anchor = document.getElementById('vol-chart');
-  for (let i = 0; i < 3; i++) {
+  for (let i = 0; i < 2; i++) {
     const sp = document.createElement('div');            // thanh kéo phía trên mỗi panel
     sp.className = 'ind-split'; sp.title = 'Kéo để đổi kích thước panel';
     anchor.after(sp); anchor = sp;
@@ -335,7 +372,7 @@ function build() {
     el.className = 'ind-pane'; el.id = 'ind-p' + i;
     const lg = document.createElement('div'); lg.className = 'ind-legend';
     anchor.after(el); anchor = el;
-    const chart = mkChart(el, i === 2);
+    const chart = mkChart(el, i === 1);
     el.appendChild(lg);
     panes.push({ el, chart, lg, sp, h: CFG.paneHeight, want: CFG.paneHeight });
   }
@@ -364,20 +401,19 @@ function build() {
   sVO.vh.createPriceLine({ price: 0, color: 'rgba(255,255,255,.25)', lineWidth: 1,
     lineStyle: LightweightCharts.LineStyle.Dotted, axisLabelVisible: false, title: '' });
 
-  /* — Panel 2: AIR Vortex ADX — */
-  const c2 = panes[1].chart;
-  sAIR.hist = c2.addHistogramSeries({ ...LINE, priceFormat: { type: 'price', precision: 2, minMove: 0.01 },
-    autoscaleInfoProvider: base => {
-      const r = base();
-      if (!r) return { priceRange: { minValue: 0, maxValue: 1 } };
-      return { priceRange: { minValue: Math.min(0, r.priceRange.minValue), maxValue: Math.max(1, r.priceRange.maxValue) }, margins: r.margins };
-    } });
-  sAIR.ag = c2.addLineSeries({ ...LINE, lineWidth: 2, priceFormat: { type: 'price', precision: 2, minMove: 0.01 } });
-  sAIR.hist.createPriceLine({ price: CFG.air.thr, color: hexA('#b5a1e2', 0.6), lineWidth: 1,
-    lineStyle: LightweightCharts.LineStyle.Dashed, axisLabelVisible: true, title: '' });
+  /* — Panel 2: AIR Vortex ADX (thanh mảnh, thang riêng 0–1 ẩn trục) + Klinger (trục phải) vẽ chung một khung — */
+  const c2 = panes[1].chart, af = { type: 'price', precision: 2, minMove: 0.01 };
+  sAIR.hist = c2.addCustomSeries(makeStickView(), {
+    priceLineVisible: false, lastValueVisible: false, priceScaleId: 'air', priceFormat: af,
+    autoscaleInfoProvider: AIR_SCALE });
+  sAIR.ag = c2.addLineSeries({ ...LINE, lineWidth: 2, priceFormat: af, priceScaleId: 'air',
+    autoscaleInfoProvider: AIR_SCALE });
+  c2.priceScale('air').applyOptions({ visible: false, scaleMargins: { top: 0.14, bottom: 0.06 } });
+  sAIR.ag.createPriceLine({ price: CFG.air.thr, color: hexA('#b5a1e2', 0.6), lineWidth: 1,
+    lineStyle: LightweightCharts.LineStyle.Dashed, axisLabelVisible: false, title: '' });
 
-  /* — Panel 3: Klinger — */
-  const c3 = panes[2].chart, kf = { type: 'custom', formatter: fmtK, minMove: 1 };
+  const kf = { type: 'custom', formatter: fmtK, minMove: 1 };   // Klinger: các series bên dưới vẽ SAU nên nằm trên thanh ADX
+  const c3 = c2;
   sKV.sig = c3.addBaselineSeries({ ...LINE, priceFormat: kf, lineWidth: 1,
     baseValue: { type: 'price', price: 0 },
     topLineColor: hexA('#00bcd4', 0.5), topFillColor1: hexA('#00bcd4', 0.25), topFillColor2: hexA('#00bcd4', 0.05),
@@ -390,9 +426,9 @@ function build() {
 
   // canvas tô dải Donchian
   const cv = document.createElement('canvas'); cv.className = 'ind-canvas';
-  panes[2].el.appendChild(cv);
-  panes[2].cv = cv; panes[2].ctx = cv.getContext('2d');
-  new ResizeObserver(() => { sizeCanvas(); scheduleBands(); }).observe(panes[2].el);
+  panes[1].el.appendChild(cv);
+  panes[1].cv = cv; panes[1].ctx = cv.getContext('2d');
+  new ResizeObserver(() => { sizeCanvas(); scheduleBands(); }).observe(panes[1].el);
 
   linkCharts();
   mainReady = true;
@@ -408,7 +444,7 @@ function setupSplitters() {
   let userSized = false;                                   // true sau khi người dùng tự kéo thanh chia
   const fit = () => {                                      // khung thấp lại → thu nhỏ các panel từ dưới lên; cao lại → trả về cỡ đã chọn
     if (area.clientHeight < 100) return;
-    if (CFG.equalSplit && !userSized) {                    // chia đều: nến + 3 panel = 4 phần bằng nhau
+    if (CFG.equalSplit && !userSized) {                    // chia đều: nến + 2 panel = 3 phần bằng nhau
       const eq = Math.max(CFG.minPane, Math.floor((area.clientHeight - panes.length * SP()) / (panes.length + 1)));
       panes.forEach(p => { p.want = eq; });
     }
@@ -455,7 +491,7 @@ function setupSplitters() {
   apply(); fit();
 }
 
-/* ─── đồng bộ trục thời gian + crosshair giữa mainChart và 3 panel ─── */
+/* ─── đồng bộ trục thời gian + crosshair giữa mainChart và 2 panel ─── */
 function linkCharts() {
   const all = [mainChart, ...panes.map(p => p.chart)];
   let guard = false, xGuard = false;
@@ -472,8 +508,7 @@ function linkCharts() {
   const anchors = () => [
     { chart: mainChart,        series: candleSeries,  val: i => state.V[i].close },
     { chart: panes[0].chart,   series: sVO.vh,         val: i => state.vo.vh[i + state.off] },
-    { chart: panes[1].chart,   series: sAIR.hist,      val: i => state.air.vx[i + state.off] },
-    { chart: panes[2].chart,   series: sKV.kvo,        val: i => state.kv.kvo[i + state.off] },
+    { chart: panes[1].chart,   series: sKV.kvo,        val: i => state.kv.kvo[i + state.off] },
   ];
   all.forEach(src => src.subscribeCrosshairMove(p => {
     if (xGuard || !state) return;
@@ -494,11 +529,10 @@ function linkCharts() {
 
 /* ─── chú thích (legend) trên đầu mỗi panel ─── */
 function paintLegends(i) {
-  const [l1, l2, l3] = panes.map(p => p.lg);
+  const [l1, l2] = panes.map(p => p.lg);
   if (!state) {
     l1.innerHTML = '<b>Vortex Oscillator</b>';
-    l2.innerHTML = '<b>AIR Vortex ADX</b>';
-    l3.innerHTML = '<b>Klinger Oscillator</b>';
+    l2.innerHTML = '<div><b>AIR Vortex ADX</b></div><div><b>Klinger Oscillator</b></div>';
     return;
   }
   if (i == null) i = state.V.length - 1;
@@ -508,18 +542,18 @@ function paintLegends(i) {
     `<span style="color:${vh != null && vh >= 0 ? '#4CAF50' : '#FF5252'}">Vortex ${fmt3(vh)}</span>` +
     `<span style="color:#fff">Micro ${fmt3(vo.micro[i + o])}</span>` +
     `<span style="color:${state.dtm[i + o] > CFG.dctm.hi ? CFG.dctm.colorHi : CFG.dctm.color}">DC ${state.dtm[i + o] == null ? '—' : state.dtm[i + o].toFixed(1)}</span>`;
-  l2.innerHTML = `<b>AIR Vortex ADX</b>` +
+  l2.innerHTML = `<div><b>AIR Vortex ADX</b>` +
     `<span style="color:#b5a1e2">ADX ${fmt3(ar.vx[i + o])}</span>` +
     `<span style="color:${GR}">+DI ${fmt3(ar.pl[i + o])}</span>` +
-    `<span style="color:${RD}">−DI ${fmt3(ar.mi[i + o])}</span>`;
-  l3.innerHTML = `<b>Klinger Oscillator</b>` +
+    `<span style="color:${RD}">−DI ${fmt3(ar.mi[i + o])}</span></div>` +
+    `<div><b>Klinger Oscillator</b>` +
     `<span style="color:#ff9800">KVO ${fmtK(kv.kvo[i + o])}</span>` +
-    `<span style="color:#00bcd4">Signal ${fmtK(kv.sig[i + o])}</span>`;
+    `<span style="color:#00bcd4">Signal ${fmtK(kv.sig[i + o])}</span></div>`;
 }
 
 /* ─── tô dải Donchian của KVO bằng canvas ─── */
 function sizeCanvas() {
-  const p = panes[2]; if (!p || !p.cv) return;
+  const p = panes[1]; if (!p || !p.cv) return;
   const dpr = window.devicePixelRatio || 1, w = p.el.clientWidth, h = p.el.clientHeight;
   p.cv.width = w * dpr; p.cv.height = h * dpr;
   p.cv.style.width = w + 'px'; p.cv.style.height = h + 'px';
@@ -529,7 +563,7 @@ function scheduleBands() {
   bandRaf = requestAnimationFrame(() => { bandRaf = 0; drawBands(); });
 }
 function drawBands() {
-  const p = panes[2]; if (!p || !p.ctx) return;
+  const p = panes[1]; if (!p || !p.ctx) return;
   const dpr = window.devicePixelRatio || 1, ctx = p.ctx;
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   ctx.clearRect(0, 0, p.cv.width / dpr, p.cv.height / dpr);
@@ -601,7 +635,8 @@ window.renderIndicators = function (candles, full) {
     sVO.vh.setMarkers(m1);
 
     /* Panel 2 */
-    sAIR.hist.setData(V.map((c, i) => air.vx[i + off] == null ? { time: c.time }
+    sAIR.hist.setData(V.map((c, i) => (air.vx[i + off] == null || air.histCol[i + off] == null || air.histCol[i + off] === NONE)
+      ? { time: c.time }                                   // nến không có màu → không vẽ thanh
       : { time: c.time, value: air.vx[i + off], color: air.histCol[i + off] }));
     sAIR.ag.setData(V.map((c, i) => air.ag[i + off] == null ? { time: c.time }
       : { time: c.time, value: air.ag[i + off], color: air.agCol[i + off] }));
@@ -611,9 +646,9 @@ window.renderIndicators = function (candles, full) {
       if (air.upTrig[k]) m2.push({ time: c.time, position: 'aboveBar', color: GR, shape: 'arrowUp',   size: 1 });
       if (air.dnTrig[k]) m2.push({ time: c.time, position: 'aboveBar', color: RD, shape: 'arrowDown', size: 1 });
     });
-    sAIR.hist.setMarkers(m2);
+    sAIR.ag.setMarkers(m2);   // mũi tên đặt trên đường +DI/−DI (series tùy biến không dùng cho marker)
 
-    /* Panel 3 */
+    /* Panel 2 (tiếp): Klinger */
     sKV.kvo.setData  (pt(kv.kvo, (t, v, k) => ({ time: t, value: v, color: kv.col[k] })));
     sKV.sig.setData  (pt(kv.sig, (t, v) => ({ time: t, value: v })));
     sKV.upper.setData(pt(kv.up,  (t, v) => ({ time: t, value: v })));
@@ -621,10 +656,10 @@ window.renderIndicators = function (candles, full) {
     sKV.kvo.setMarkers([]);   // chấm giao cắt giờ vẽ bằng canvas trong drawBands()
 
     // đường phân kỳ (chỉ vẽ cặp pivot nằm trong đoạn đang xem, tối đa 80 đoạn mỗi loại)
-    divSeries.forEach(s => panes[2].chart.removeSeries(s)); divSeries = [];
+    divSeries.forEach(s => panes[1].chart.removeSeries(s)); divSeries = [];
     const addSeg = (seg, color) => {
       if (seg.a < off) return;
-      const s = panes[2].chart.addLineSeries({ ...LINE, color, lineWidth: 2 });
+      const s = panes[1].chart.addLineSeries({ ...LINE, color, lineWidth: 2 });
       s.setData([{ time: F[seg.a].time, value: kv.kvo[seg.a] }, { time: F[seg.b].time, value: kv.kvo[seg.b] }]);
       divSeries.push(s);
     };
