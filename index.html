@@ -270,8 +270,8 @@ let STOCKS = [], SMAP = {};
 let exFilter = 'ALL';
 let acItems = [], acIdx = -1;
 let curTicker = null, curExchange = null;
-let rangeDays = 0, resolution = 'D';   // 0 = nạp toàn bộ lịch sử; khung nhìn ban đầu do VIEW_BARS quyết định
-const VIEW_BARS = 40;   // số nến hiển thị mặc định khi mở một mã (kéo sang trái để xem thêm)
+let rangeDays = 0, resolution = 'D';   // 0 = nạp toàn bộ lịch sử; khung nhìn ban đầu do VIEW_DAYS quyết định
+const VIEW_DAYS = 90;   // khung nhìn mặc định khi mở một mã: nến của 90 ngày (≈ 3 tháng) gần nhất; kéo sang trái để xem thêm
 const RIGHT_PAD = 30;   // số ô nến để trống bên phải cây nến cuối
 let ma20On = false, ma50On = false;
 let lastCandles = null, reqId = 0;
@@ -420,9 +420,20 @@ async function loadChartData() {
   lastCandles = candles;
   renderMA(candles);
   if (typeof renderIndicators === 'function') renderIndicators(candles, fullCandles || candles);
-  // khung nhìn mặc định: VIEW_BARS nến + RIGHT_PAD ô trống bên phải (nến cuối có chỉ số n-1)
+  // khung nhìn mặc định: nến của VIEW_DAYS ngày gần nhất + RIGHT_PAD ô trống bên phải (nến cuối có chỉ số n-1)
+  // Các panel chỉ báo cũng tự đặt lại khung nhìn sau khi nạp dữ liệu (bất đồng bộ, có thể ghi đè), nên đặt lại vài lần
+  // cho tới khi mọi thứ vẽ xong.
   const nC = candles.length;
-  mainChart.timeScale().setVisibleLogicalRange({ from: Math.max(0, nC - VIEW_BARS), to: nC - 1 + RIGHT_PAD });
+  const t0 = candles[nC - 1].time - VIEW_DAYS * 86400;
+  const iFrom = Math.max(0, candles.findIndex(c => c.time >= t0));
+  const applyView = () => {
+    if (my !== reqId) return;                                  // đã chọn mã khác thì bỏ qua
+    mainChart.timeScale().setVisibleLogicalRange({ from: iFrom, to: nC - 1 + RIGHT_PAD });
+  };
+  applyView();
+  requestAnimationFrame(() => requestAnimationFrame(applyView));
+  setTimeout(applyView, 120);
+  setTimeout(applyView, 400);
   showState('chart');
   document.getElementById('ohlc').style.display = 'flex';
 }
