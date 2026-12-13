@@ -3,7 +3,7 @@
      Panel 1: Vortex Oscillator (Pine v3)
      Panel 2: AIR Vortex ADX
      Panel 3: Klinger Oscillator (+ Donchian + phân kỳ)
-   (Panel 2 và 3 đã gộp: AIR Vortex ADX dạng thanh mảnh + Klinger vẽ chung một khung)
+   (AIR Vortex ADX dạng thanh mảnh nay vẽ ngay trong khung nến, ở dải phía dưới; panel 2 chỉ còn Klinger)
    Dùng biến toàn cục từ index.html: mainChart, candleSeries, LightweightCharts
    Hook: renderIndicators(candles, fullCandles)
    ══════════════════════════════════════════════════════════════════ */
@@ -24,6 +24,7 @@ const CFG = {
          stickMax: 3 },            // bề dày tối đa (px) của thanh ADX; muốn đậm như cột thì đặt 12, muốn mảnh hơn đặt 1
   kvo: { fast: 34, slow: 55, sig: 13, dcLen: 55, dcBand: 8, pivL: 5, pivR: 5, divMin: 5, divMax: 60 },
   dctm: { hi: 80, mid: 60, color: '#00bcd4', colorHi: '#ffeb3b' },   // DC Trend Meter: mức tham chiếu 80/60; trên 80 đường đổi sang colorHi
+  airBand: 0.26,                   // phần chiều cao dưới cùng của khung nến dành cho ADX (0.26 = 26%); tăng lên nếu muốn ADX cao hơn
   equalSplit: true,                // true: khung nến + 2 panel chia đều 3 phần bằng nhau (cho đến khi bạn tự kéo thanh chia)
 };
 
@@ -280,7 +281,7 @@ function calcKVO(C) {
 /* ══════════ DỰNG PANEL ══════════ */
 let mainReady = false, panes = [], state = null;
 let bandRaf = 0, divSeries = [];
-let sVO = {}, sAIR = {}, sKV = {};
+let sVO = {}, sAIR = {}, sKV = {}, lgMain = null;
 
 function injectCSS() {
   const st = document.createElement('style');
@@ -378,7 +379,8 @@ function build() {
   }
   setupSplitters();
   mainChart.applyOptions({
-    rightPriceScale: { minimumWidth: CFG.priceScaleWidth },
+    // chừa dải dưới của khung nến cho ADX để thanh ADX không đè lên nến
+    rightPriceScale: { minimumWidth: CFG.priceScaleWidth, scaleMargins: { top: 0.08, bottom: CFG.airBand + 0.03 } },
     timeScale: { visible: CFG.showMainTimeAxis },
   });
 
@@ -401,19 +403,22 @@ function build() {
   sVO.vh.createPriceLine({ price: 0, color: 'rgba(255,255,255,.25)', lineWidth: 1,
     lineStyle: LightweightCharts.LineStyle.Dotted, axisLabelVisible: false, title: '' });
 
-  /* — Panel 2: AIR Vortex ADX (thanh mảnh, thang riêng 0–1 ẩn trục) + Klinger (trục phải) vẽ chung một khung — */
-  const c2 = panes[1].chart, af = { type: 'price', precision: 2, minMove: 0.01 };
-  sAIR.hist = c2.addCustomSeries(makeStickView(), {
+  /* — AIR Vortex ADX: vẽ NGAY TRONG khung nến, ở dải phía dưới (thang riêng 0–1 ẩn trục, thanh mảnh) — */
+  const af = { type: 'price', precision: 2, minMove: 0.01 };
+  sAIR.hist = mainChart.addCustomSeries(makeStickView(), {
     priceLineVisible: false, lastValueVisible: false, priceScaleId: 'air', priceFormat: af,
     autoscaleInfoProvider: AIR_SCALE });
-  sAIR.ag = c2.addLineSeries({ ...LINE, lineWidth: 2, priceFormat: af, priceScaleId: 'air',
+  sAIR.ag = mainChart.addLineSeries({ ...LINE, lineWidth: 2, priceFormat: af, priceScaleId: 'air',
     autoscaleInfoProvider: AIR_SCALE });
-  c2.priceScale('air').applyOptions({ visible: false, scaleMargins: { top: 0.14, bottom: 0.06 } });
+  mainChart.priceScale('air').applyOptions({ visible: false, scaleMargins: { top: 1 - CFG.airBand, bottom: 0.02 } });
   sAIR.ag.createPriceLine({ price: CFG.air.thr, color: hexA('#b5a1e2', 0.6), lineWidth: 1,
     lineStyle: LightweightCharts.LineStyle.Dashed, axisLabelVisible: false, title: '' });
+  lgMain = document.createElement('div'); lgMain.className = 'ind-legend';        // chú thích ADX ở góc trái khung nến
+  document.getElementById('chart').appendChild(lgMain);
 
-  const kf = { type: 'custom', formatter: fmtK, minMove: 1 };   // Klinger: các series bên dưới vẽ SAU nên nằm trên thanh ADX
-  const c3 = c2;
+  /* — Panel 2: Klinger Oscillator — */
+  const kf = { type: 'custom', formatter: fmtK, minMove: 1 };
+  const c3 = panes[1].chart;
   sKV.sig = c3.addBaselineSeries({ ...LINE, priceFormat: kf, lineWidth: 1,
     baseValue: { type: 'price', price: 0 },
     topLineColor: hexA('#00bcd4', 0.5), topFillColor1: hexA('#00bcd4', 0.25), topFillColor2: hexA('#00bcd4', 0.05),
@@ -532,7 +537,8 @@ function paintLegends(i) {
   const [l1, l2] = panes.map(p => p.lg);
   if (!state) {
     l1.innerHTML = '<b>Vortex Oscillator</b>';
-    l2.innerHTML = '<div><b>AIR Vortex ADX</b></div><div><b>Klinger Oscillator</b></div>';
+    l2.innerHTML = '<b>Klinger Oscillator</b>';
+    if (lgMain) lgMain.innerHTML = '<b>AIR Vortex ADX</b>';
     return;
   }
   if (i == null) i = state.V.length - 1;
@@ -542,13 +548,13 @@ function paintLegends(i) {
     `<span style="color:${vh != null && vh >= 0 ? '#4CAF50' : '#FF5252'}">Vortex ${fmt3(vh)}</span>` +
     `<span style="color:#fff">Micro ${fmt3(vo.micro[i + o])}</span>` +
     `<span style="color:${state.dtm[i + o] > CFG.dctm.hi ? CFG.dctm.colorHi : CFG.dctm.color}">DC ${state.dtm[i + o] == null ? '—' : state.dtm[i + o].toFixed(1)}</span>`;
-  l2.innerHTML = `<div><b>AIR Vortex ADX</b>` +
+  if (lgMain) lgMain.innerHTML = `<b>AIR Vortex ADX</b>` +
     `<span style="color:#b5a1e2">ADX ${fmt3(ar.vx[i + o])}</span>` +
     `<span style="color:${GR}">+DI ${fmt3(ar.pl[i + o])}</span>` +
-    `<span style="color:${RD}">−DI ${fmt3(ar.mi[i + o])}</span></div>` +
-    `<div><b>Klinger Oscillator</b>` +
+    `<span style="color:${RD}">−DI ${fmt3(ar.mi[i + o])}</span>`;
+  l2.innerHTML = `<b>Klinger Oscillator</b>` +
     `<span style="color:#ff9800">KVO ${fmtK(kv.kvo[i + o])}</span>` +
-    `<span style="color:#00bcd4">Signal ${fmtK(kv.sig[i + o])}</span></div>`;
+    `<span style="color:#00bcd4">Signal ${fmtK(kv.sig[i + o])}</span>`;
 }
 
 /* ─── tô dải Donchian của KVO bằng canvas ─── */
