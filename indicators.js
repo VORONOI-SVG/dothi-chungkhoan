@@ -22,7 +22,8 @@ const CFG = {
   vo:  { s: 6, l: 27, l2: 72, l3: 234, f1: 3, f2: 2, f3: 4, micro: 6 },
   air: { length: 34, smoothing: 9, atrMult: 1.0, pipMult: 0.25, pct: 17, thr: 0.2, rsiLen: 14, rsiThr: 6,
          stickMax: 3 },            // bề dày tối đa (px) của thanh ADX; muốn đậm như cột thì đặt 12, muốn mảnh hơn đặt 1
-  kvo: { fast: 34, slow: 55, sig: 13, dcLen: 55, dcBand: 8, pivL: 5, pivR: 5, divMin: 5, divMax: 60 },
+  kvo: { fast: 34, slow: 55, sig: 13, dcLen: 55, dcBand: 8, pivL: 5, pivR: 5, divMin: 5, divMax: 60,
+         flatBars: 32, flatTol: 0.03 },   // bộ lọc: đáy Donchian (dải đỏ) của Klinger <0 và đi ngang flatBars nến (~1,5 tháng); flatTol = biên dao động cho phép (tỉ lệ so với độ rộng dải)
   dctm: { hi: 80, mid: 60, color: '#00bcd4', colorHi: '#ffeb3b' },   // DC Trend Meter: mức tham chiếu 80/60; trên 80 đường đổi sang colorHi
   airBand: 0.26,                   // phần chiều cao dưới cùng của khung nến dành cho ADX (0.26 = 26%); tăng lên nếu muốn ADX cao hơn
   equalSplit: true,                // true: khung nến + 2 panel chia đều 3 phần bằng nhau (cho đến khi bạn tự kéo thanh chia)
@@ -685,6 +686,22 @@ window.vnAirStatus = function (C) {
   if (col === GR || col === hexA(UPc, 0.65)) return 'g';
   if (col === RD || col === hexA(DNc, 0.65)) return 'r';
   return 'n';
+};
+
+/* Bộ lọc Klinger: đường đỏ (đáy Donchian của KVO) nằm dưới 0 và đi ngang >= bars nến */
+window.vnKvoFlat = function (C, bars, tol) {
+  if (!C || C.length < CFG.kvo.dcLen + 40) return false;
+  bars = bars || CFG.kvo.flatBars; tol = tol == null ? CFG.kvo.flatTol : tol;
+  const k = calcKVO(C), n = C.length, lo = k.lo, up = k.up;
+  if (lo[n - 1] == null || up[n - 1] == null || lo[n - 1] >= 0) return false;
+  let mx = -Infinity, mn = Infinity;
+  for (let i = n - bars; i < n; i++) {
+    if (lo[i] == null) return false;
+    mx = Math.max(mx, lo[i]); mn = Math.min(mn, lo[i]);
+  }
+  if (mx >= 0) return false;
+  const range = up[n - 1] - lo[n - 1];
+  return range > 0 && (mx - mn) <= tol * range;
 };
 
 document.addEventListener('DOMContentLoaded', build);
