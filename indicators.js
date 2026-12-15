@@ -23,7 +23,7 @@ const CFG = {
   air: { length: 34, smoothing: 9, atrMult: 1.0, pipMult: 0.25, pct: 17, thr: 0.2, rsiLen: 14, rsiThr: 6,
          stickMax: 3 },            // bề dày tối đa (px) của thanh ADX; muốn đậm như cột thì đặt 12, muốn mảnh hơn đặt 1
   kvo: { fast: 34, slow: 55, sig: 13, dcLen: 55, dcBand: 8, pivL: 5, pivR: 5, divMin: 5, divMax: 60,
-         flatBars: 32, flatTol: 0.03 },   // bộ lọc: đáy Donchian (dải đỏ) của Klinger <0 và đi ngang flatBars nến (~1,5 tháng); flatTol = biên dao động cho phép (tỉ lệ so với độ rộng dải)
+         flatBars: 32, flatTol: 0.03, depthLook: 250, depthRatio: 0.6 },   // bộ lọc: đáy Donchian (dải đỏ) của Klinger <0 và đi ngang flatBars nến (~1,5 tháng); flatTol = biên dao động cho phép (tỉ lệ so với độ rộng dải); "sâu" = đáy hiện tại phải đạt ≥ depthRatio (60%) độ sâu của đáy sâu nhất trong depthLook (250) nến gần nhất
   dctm: { hi: 80, mid: 60, color: '#00bcd4', colorHi: '#ffeb3b' },   // DC Trend Meter: mức tham chiếu 80/60; trên 80 đường đổi sang colorHi
   airBand: 0.26,                   // phần chiều cao dưới cùng của khung nến dành cho ADX (0.26 = 26%); tăng lên nếu muốn ADX cao hơn
   equalSplit: true,                // true: khung nến + 2 panel chia đều 3 phần bằng nhau (cho đến khi bạn tự kéo thanh chia)
@@ -700,6 +700,9 @@ window.vnKvoFlat = function (C, bars, tol) {
     mx = Math.max(mx, lo[i]); mn = Math.min(mn, lo[i]);
   }
   if (mx >= 0) return false;
+  let deepest = 0;                                   // đáy sâu nhất (âm nhất) trong ~1 năm
+  for (let i = Math.max(0, n - CFG.kvo.depthLook); i < n; i++) if (lo[i] != null && lo[i] < deepest) deepest = lo[i];
+  if (!(lo[n - 1] <= CFG.kvo.depthRatio * deepest)) return false;   // chưa đủ sâu so với lịch sử
   const range = up[n - 1] - lo[n - 1];
   return range > 0 && (mx - mn) <= tol * range;
 };
