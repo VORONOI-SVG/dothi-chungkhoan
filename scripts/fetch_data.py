@@ -1,5 +1,10 @@
 #!/usr/bin/env python3
-"""Tải giá từ Yahoo Finance -> data/<MÃ>.json và data/manifest.json.
+"""Tải giá -> data/<MÃ>.json và data/manifest.json.
+
+Nguồn chính: VCI (trading.vietcap.com.vn) — có nến ngay sau phiên đóng cửa.
+Nguồn dự phòng: Yahoo Finance (trễ 1–2 ngày nhưng có lịch sử điều chỉnh cổ tức/chia tách).
+Cách làm: lấy lịch sử có sẵn (file data/<MÃ>.json, hoặc Yahoo 5 năm nếu chưa có / đặt
+FULL_REFRESH=1) rồi ghi đè/nối thêm vài nến gần nhất từ VCI. VCI lỗi => giữ cách cũ (Yahoo).
 
 Danh sách mã (STOCKS) lấy từ scripts/fetch_stocks.py: file cũ GIỮ NGUYÊN
 (chỉ dùng làm nơi chứa danh sách), không cần sửa gì trong đó.
@@ -9,6 +14,7 @@ import math
 import os
 import sys
 import time
+import urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -24,6 +30,10 @@ RETRIES = 3
 MIN_KEEP_RATIO = 0.9   # ít hơn 90% số mã của lần trước => báo lỗi, không commit
 # Yahoo chủ yếu có hậu tố .VN; .HN thử thêm cho HNX/UPCOM (có thể không có dữ liệu)
 SUFFIXES = {"HOSE": [".VN"], "HNX": [".VN", ".HN"], "UPCOM": [".VN", ".HN"]}
+VCI_URL = "https://trading.vietcap.com.vn/api/chart/OHLCChart/gap"
+VCI_BACK = 15          # số nến gần nhất lấy từ VCI mỗi lần (đủ bù vài ngày bị lỡ)
+VCI_BATCH = 40         # số mã mỗi lần gọi
+FULL_REFRESH = os.environ.get("FULL_REFRESH") == "1"   # =1: tải lại toàn bộ lịch sử từ Yahoo rồi chồng VCI lên
 NAME_FIX = {"KHG": "Khải Hoàn Land", "GMD": "Gemadept"}
 VN_TZ = timezone(timedelta(hours=7))
 # Mã bổ sung (chưa có trong fetch_stocks.py). Muốn thêm mã mới thì thêm vào đây.
@@ -44,6 +54,77 @@ def unique_stocks():
         seen.add(t)
         out.append((t, NAME_FIX.get(t, name), ex))
     return out
+
+
+def _valid(o, h, l, c, v):
+    return all(math.isfinite(x) for x in (o, h, l, c, v)) and min(o, h, l, c) > 0 and v > 0 and h >= l
+
+
+def vci_fetch_batch(symbols):
+    """Gọi VCI cho một nhóm mã. Trả về {mã: [[ngày,o,h,l,c,v],...]} (chỉ các mã có dữ liệu)."""
+    body = json.dumps({"timeFrame": "ONE_DAY", "symbols": symbols, "countBack": VCI_BACK,
+                       "to": int(time.time()) + 86400}).encode()
+    req = urllib.request.Request(VCI_URL, data=body, method="POST", headers={
+        "Content-Type": "application/json", "Accept": "application/json",
+        "Origin": "https://trading.vietcap.com.vn", "Referer": "https://trading.vietcap.com.vn/",
+        "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/124 Safari/537.36"})
+    out = {}
+    with urllib.request.urlopen(req, timeout=30) as r:
+        data = json.loads(r.read().decode("utf-8"))
+    for item in data if isinstance(data, list) else []:
+        sym = item.get("symbol")
+        try:
+            rows = []
+            for t, o, h, l, c, v in zip(item["t"], item["o"], item["h"], item["l"], item["c"], item["v"]):
+                o, h, l, c, v = float(o), float(h), float(l), float(c), float(v)
+                if not _valid(o, h, l, c, v):
+                    continue
+                day = datetime.fromtimestamp(int(t), VN_TZ).strftime("%Y-%m-%d")
+                rows.append([day, o, h, l, c, int(v)])
+            rows.sort(key=lambda x: x[0])
+            if sym and rows:
+                out[sym] = rows
+        except (KeyError, TypeError, ValueError):
+            continue
+    return out
+
+
+def vci_fetch_all(tickers):
+    res, fails = {}, 0
+    for i in range(0, len(tickers), VCI_BATCH):
+        chunk = tickers[i:i + VCI_BATCH]
+        try:
+            res.update(vci_fetch_batch(chunk))
+        except Exception as e:  # noqa: BLE001
+            fails += 1
+            print(f"[VCI] lỗi nhóm {i // VCI_BATCH + 1}: {str(e)[:120]}")
+        time.sleep(0.5)
+    print(f"[VCI] có dữ liệu {len(res)}/{len(tickers)} mã" + (f", {fails} nhóm lỗi" if fails else ""))
+    return res
+
+
+def merge_vci(base, vci):
+    """Chồng các nến VCI lên lịch sử có sẵn. Trả về danh sách mới, hoặc None nếu giá lệch bất thường
+    (ví dụ vừa chia cổ tức làm lịch sử bị điều chỉnh) — khi đó dùng Yahoo như cũ."""
+    if not base or not vci:
+        return None
+    bmap = {c[0]: c for c in base}
+    common = [c[0] for c in vci if c[0] in bmap]
+    ref_v = next((c for c in vci if c[0] == common[-1]), None) if common else None
+    ref_b = bmap[common[-1]] if common else base[-1]
+    ref_c = ref_v[4] if ref_v else vci[0][4]
+    ratio = ref_c / ref_b[4] if ref_b[4] else 0
+    k = 1.0
+    if 0.0009 < ratio < 0.0011:       # VCI trả đơn vị nghìn đồng => nhân 1000
+        k = 1000.0
+        ratio *= 1000
+    tol = 0.03 if common else 0.2
+    if abs(ratio - 1) > tol:
+        return None
+    first = vci[0][0]
+    kept = [c for c in base if c[0] < first]
+    new = [[d, round(o * k, 4), round(h * k, 4), round(l * k, 4), round(c * k, 4), v] for d, o, h, l, c, v in vci]
+    return kept + new
 
 
 def drop_unfinished_bar(candles):
@@ -106,10 +187,34 @@ def main():
     prev_ok = sum(1 for v in manifest.values() if v.get("candles_count", 0) > 0)
     now = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S UTC")
 
-    ok, failed = 0, []
+    try:
+        vci = vci_fetch_all([t for t, _, _ in stocks])
+    except Exception as e:  # noqa: BLE001
+        print(f"[VCI] không dùng được: {e}")
+        vci = {}
+
+    ok, failed, n_vci = 0, [], 0
     for i, (ticker, name, ex) in enumerate(stocks, 1):
         print(f"[{i}/{len(stocks)}] {ticker}...", end=" ", flush=True)
-        candles, info = fetch_candles(ticker, ex)
+        candles, info = None, ""
+        base = None
+        if not FULL_REFRESH:
+            try:
+                base = json.loads((DATA / f"{ticker}.json").read_text(encoding="utf-8"))
+            except Exception:  # noqa: BLE001
+                base = None
+        if base and ticker in vci:                       # 1) lịch sử sẵn có + nến mới từ VCI
+            merged = merge_vci(base, drop_unfinished_bar([list(c) for c in vci[ticker]]))
+            if merged and len(merged) >= 2:
+                candles, info = merged, "VCI"
+                n_vci += 1
+        if candles is None:                              # 2) Yahoo (đủ lịch sử), rồi chồng VCI nếu khớp
+            candles, info = fetch_candles(ticker, ex)
+            if candles and ticker in vci:
+                merged = merge_vci(candles, drop_unfinished_bar([list(c) for c in vci[ticker]]))
+                if merged:
+                    candles, info = merged, f"{info}+VCI"
+                    n_vci += 1
         if candles:
             write_json(DATA / f"{ticker}.json", candles, separators=(",", ":"))
             manifest[ticker] = {"name": name, "exchange": ex,
@@ -125,7 +230,7 @@ def main():
 
     write_json(DATA / "manifest.json", manifest, indent=2)
 
-    msg = f"Hoàn thành: {ok}/{len(stocks)} mã. Lỗi: {', '.join(failed) or 'không'}"
+    msg = f"Hoàn thành: {ok}/{len(stocks)} mã ({n_vci} mã có nến từ VCI). Lỗi: {', '.join(failed) or 'không'}"
     print("\n" + msg)
     summary = os.environ.get("GITHUB_STEP_SUMMARY")
     if summary:
