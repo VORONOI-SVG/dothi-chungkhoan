@@ -72,13 +72,14 @@ def _valid(o, h, l, c, v):
     return all(math.isfinite(x) for x in (o, h, l, c, v)) and min(o, h, l, c) > 0 and v > 0 and h >= l
 
 
-def _payload(symbols, variant):
+def _payload(symbols, variant, back=None):
     now = int(time.time())
     end_today = int(datetime.now(VN_TZ).replace(hour=23, minute=59, second=59, microsecond=0).timestamp())
     to = [now + 86400, end_today, now, str(end_today)][variant]
-    return {"timeFrame": "ONE_DAY", "symbols": symbols, "countBack": VCI_BACK, "to": to}
+    return {"timeFrame": "ONE_DAY", "symbols": symbols, "countBack": back or VCI_BACK, "to": to}
 
 
+VCI_SCALE = None       # hệ số đơn vị giá của VCI (1 hoặc 1000), học được khi ghép thành công
 VCI_VARIANT = 0        # kiểu tham số "to" dùng được (dò tự động ở vci_probe)
 
 
@@ -98,9 +99,9 @@ def vci_probe():
     return False
 
 
-def vci_fetch_batch(symbols, quiet=False):
+def vci_fetch_batch(symbols, quiet=False, back=None):
     """Gọi VCI cho một nhóm mã. Trả về {mã: [[ngày,o,h,l,c,v],...]} (chỉ các mã có dữ liệu)."""
-    body = json.dumps(_payload(symbols, VCI_VARIANT)).encode()
+    body = json.dumps(_payload(symbols, VCI_VARIANT, back)).encode()
     req = urllib.request.Request(VCI_URL, data=body, method="POST", headers={
         "Content-Type": "application/json", "Accept": "application/json",
         "Origin": "https://trading.vietcap.com.vn", "Referer": "https://trading.vietcap.com.vn/",
@@ -166,6 +167,24 @@ def vci_fetch_all(tickers):
     return res
 
 
+def vci_only_history(ticker):
+    """Mã Yahoo không có: lấy toàn bộ lịch sử (~5 năm) từ VCI. Cần biết đơn vị giá (VCI_SCALE)."""
+    if VCI_SCALE is None:
+        return None
+    for attempt in range(3):
+        try:
+            rows = vci_fetch_batch([ticker], quiet=True, back=1300).get(ticker)
+            if rows:
+                rows = [[d, round(o * VCI_SCALE, 4), round(h * VCI_SCALE, 4), round(l * VCI_SCALE, 4),
+                         round(c * VCI_SCALE, 4), v] for d, o, h, l, c, v in rows]
+                rows = drop_unfinished_bar(rows)
+                return rows if len(rows) >= 2 else None
+            return None
+        except Exception:  # noqa: BLE001
+            time.sleep(1 + attempt)
+    return None
+
+
 def merge_vci(base, vci):
     """Chồng các nến VCI lên lịch sử có sẵn. Trả về danh sách mới, hoặc None nếu giá lệch bất thường
     (ví dụ vừa chia cổ tức làm lịch sử bị điều chỉnh) — khi đó dùng Yahoo như cũ."""
@@ -184,6 +203,9 @@ def merge_vci(base, vci):
     tol = 0.03 if common else 0.2
     if abs(ratio - 1) > tol:
         return None
+    global VCI_SCALE
+    if common:
+        VCI_SCALE = k
     first = vci[0][0]
     kept = [c for c in base if c[0] < first]
     new = [[d, round(o * k, 4), round(h * k, 4), round(l * k, 4), round(c * k, 4), v] for d, o, h, l, c, v in vci]
@@ -278,6 +300,11 @@ def main():
                 if merged:
                     candles, info = merged, f"{info}+VCI"
                     n_vci += 1
+        if not candles and ticker in vci:                # 3) Yahoo không có mã này => dùng VCI toàn bộ
+            candles = vci_only_history(ticker)
+            info = "VCI (toàn bộ lịch sử)"
+            if candles:
+                n_vci += 1
         if candles:
             write_json(DATA / f"{ticker}.json", candles, separators=(",", ":"))
             manifest[ticker] = {"name": name, "exchange": ex,
