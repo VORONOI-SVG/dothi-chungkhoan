@@ -144,35 +144,25 @@ def vci_fetch_batch(symbols, quiet=False):
 
 
 def vci_fetch_all(tickers):
+    """VCI chỉ trả dữ liệu khi gọi từng mã (gọi nhóm trả về rỗng) => gọi từng mã, 6 luồng song song."""
     from concurrent.futures import ThreadPoolExecutor
     res = {}
     if not vci_probe():
         _diag("VCI từ chối mọi kiểu tham số thử — bỏ qua VCI")
         return res
-    batch_ok = True
-    for i in range(0, len(tickers), VCI_BATCH):
-        chunk = tickers[i:i + VCI_BATCH]
-        try:
-            res.update(vci_fetch_batch(chunk))
-        except Exception as e:  # noqa: BLE001
-            batch_ok = False
-            break
-        time.sleep(0.3)
-    if not batch_ok:                      # gọi nhóm bị từ chối => gọi từng mã, 6 luồng
-        _diag("gọi nhóm bị từ chối, chuyển sang gọi từng mã")
-        res = {}
 
-        def one(t):
-            for attempt in range(2):
-                try:
-                    return vci_fetch_batch([t], quiet=True)
-                except Exception:  # noqa: BLE001
-                    time.sleep(1)
-            return {}
-        with ThreadPoolExecutor(6) as ex:
-            for r in ex.map(one, tickers):
-                res.update(r)
+    def one(t):
+        for attempt in range(3):
+            try:
+                return vci_fetch_batch([t], quiet=True)
+            except Exception:  # noqa: BLE001
+                time.sleep(1 + attempt)
+        return {}
+    with ThreadPoolExecutor(6) as ex:
+        for r in ex.map(one, tickers):
+            res.update(r)
     print(f"[VCI] có dữ liệu {len(res)}/{len(tickers)} mã")
+    _diag(f"có dữ liệu {len(res)}/{len(tickers)} mã")
     return res
 
 
