@@ -54,7 +54,7 @@
     .scan-h{padding:2px 10px;font-size:11px}
     .scan-h .scan-btn{padding:0 7px;font-size:10px}
     #scan-toggle{padding:3px 8px;font-size:10px}
-    .scan-f{grid-template-columns:repeat(5,1fr);gap:4px;padding:3px 10px;font-size:9px}
+    .scan-f{grid-template-columns:repeat(6,1fr);gap:3px;padding:3px 10px;font-size:9px}
     .scan-f label{gap:0}
     .scan-f label[style]{grid-column:auto !important}
     .scan-f input,.scan-f select{padding:1px 4px;font-size:11px}
@@ -81,6 +81,9 @@
       </label>
       <label>Klinger đáy ngang 1,5T
         <select id="f-kv"><option value="ALL" selected>Tất cả</option><option value="F">Có</option></select>
+      </label>
+      <label>Vortex longest &gt; 0
+        <select id="f-vl"><option value="P" selected>Có</option><option value="ALL">Tất cả</option></select>
       </label>
     </div>
     <div id="scan-info">Đang tải danh sách…</div>
@@ -168,18 +171,18 @@
 
   /* ── Điều kiện AIR Vortex ADX (cột xanh ở nến cuối) ──
      Cần toàn bộ lịch sử nên chỉ tải file của các mã đã qua các điều kiện khác, và chỉ khi bật lọc "Xanh". */
-  const AIR = {};                         // mã → {a:'g'|'r'|'n'|'x', k:đáy Klinger ngang}
+  const AIR = {};                         // mã → {a:'g'|'r'|'n'|'x', k:đáy Klinger ngang, l:Vortex longest>0}
   const airQ = [], airSeen = new Set();
   let airRun = 0, airDone = 0;
 
   async function airOne(t) {
     try {
-      if (typeof window.vnAirStatus !== 'function') return { a: 'x', k: false };
+      if (typeof window.vnAirStatus !== 'function') return { a: 'x', k: false, l: false };
       const res = await fetchWithTimeout(`data/${encodeURIComponent(t)}.json`, 10000);
-      if (!res.ok) return { a: 'x', k: false };
+      if (!res.ok) return { a: 'x', k: false, l: false };
       const j = JSON.parse(clean(await res.text()));
       const raw = Array.isArray(j) ? j : (j && j.candles);
-      if (!Array.isArray(raw)) return { a: 'x', k: false };
+      if (!Array.isArray(raw)) return { a: 'x', k: false, l: false };
       const rows = [];
       for (const r of raw) {
         if (!Array.isArray(r) || r.length < 5) continue;
@@ -189,8 +192,9 @@
       }
       rows.sort((a, b) => (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0));
       const C = rows.map((r, i) => ({ time: i, open: r[1], high: r[2], low: r[3], close: r[4], volume: r[5] }));
-      return { a: window.vnAirStatus(C), k: typeof window.vnKvoFlat === 'function' && window.vnKvoFlat(C) };
-    } catch (e) { return { a: 'x', k: false }; }
+      return { a: window.vnAirStatus(C), k: typeof window.vnKvoFlat === 'function' && window.vnKvoFlat(C),
+               l: typeof window.vnVoLongest === 'function' && window.vnVoLongest(C) };
+    } catch (e) { return { a: 'x', k: false, l: false }; }
   }
   function pumpAir() {
     while (airRun < 6 && airQ.length) {
@@ -226,11 +230,11 @@
       .sort((a, b) => b.v - a.v);
 
     let out = base, airPending = 0;
-    const needAir = $('f-air').value === 'G', needKv = $('f-kv').value === 'F';
-    if (needAir || needKv) {
+    const needAir = $('f-air').value === 'G', needKv = $('f-kv').value === 'F', needVl = $('f-vl').value === 'P';
+    if (needAir || needKv || needVl) {
       base.forEach(r => { if (!(r.t in AIR)) queueAir(r.t); });
       airPending = base.filter(r => !(r.t in AIR)).length;
-      out = base.filter(r => AIR[r.t] && (!needAir || AIR[r.t].a === 'g') && (!needKv || AIR[r.t].k));
+      out = base.filter(r => AIR[r.t] && (!needAir || AIR[r.t].a === 'g') && (!needKv || AIR[r.t].k) && (!needVl || AIR[r.t].l));
     }
 
     $('scan-info').textContent =
@@ -290,7 +294,7 @@
     }
   }
 
-  ['f-vol', 'f-wr', 'f-ex', 'f-air', 'f-kv'].forEach(id => $(id).addEventListener('input', render));
+  ['f-vol', 'f-wr', 'f-ex', 'f-air', 'f-kv', 'f-vl'].forEach(id => $(id).addEventListener('input', render));
 
   // index.html gọi fetchTickerList() khi khởi động
   window.fetchTickerList = loadList;
