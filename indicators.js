@@ -707,5 +707,12 @@ window.vnKvoFlat = function (C, bars, tol) {
   return range > 0 && (mx - mn) <= tol * range;
 };
 
+/* Bộ lọc Vortex: cột "longest" (h3, màu xanh ngọc/xanh dương) ở nến cuối phải > 0 */
+window.vnVoLongest = function (C) {
+  if (!C || C.length < CFG.vo.l3 + 10) return false;
+  const h3 = calcVO(C).h3, v = h3[C.length - 1];
+  return v != null && v > 0;
+};
+
 document.addEventListener('DOMContentLoaded', build);
 })();
