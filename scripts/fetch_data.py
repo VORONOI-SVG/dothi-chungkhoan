@@ -14,6 +14,7 @@ import math
 import os
 import sys
 import time
+import urllib.error
 import urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -56,6 +57,15 @@ def unique_stocks():
     return out
 
 
+VCI_DIAG = []   # vài dòng chẩn đoán đầu tiên, in ra cuối log + trang Summary
+
+
+def _diag(msg):
+    if len(VCI_DIAG) < 4:
+        VCI_DIAG.append(msg)
+    print("[VCI] " + msg)
+
+
 def _valid(o, h, l, c, v):
     return all(math.isfinite(x) for x in (o, h, l, c, v)) and min(o, h, l, c) > 0 and v > 0 and h >= l
 
@@ -69,9 +79,25 @@ def vci_fetch_batch(symbols):
         "Origin": "https://trading.vietcap.com.vn", "Referer": "https://trading.vietcap.com.vn/",
         "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/124 Safari/537.36"})
     out = {}
-    with urllib.request.urlopen(req, timeout=30) as r:
-        data = json.loads(r.read().decode("utf-8"))
-    for item in data if isinstance(data, list) else []:
+    try:
+        with urllib.request.urlopen(req, timeout=30) as r:
+            raw = r.read().decode("utf-8", "replace")
+    except urllib.error.HTTPError as e:
+        _diag(f"HTTP {e.code}: {e.read().decode('utf-8', 'replace')[:150]!r}")
+        raise
+    try:
+        data = json.loads(raw)
+    except ValueError:
+        _diag(f"không phải JSON: {raw[:150]!r}")
+        return out
+    if isinstance(data, dict):
+        data = data.get("data") or data.get("result") or []
+    if not isinstance(data, list) or not data:
+        _diag(f"phản hồi rỗng/lạ: {raw[:150]!r}")
+        return out
+    if not isinstance(data[0], dict) or "t" not in data[0]:
+        _diag(f"định dạng lạ, khóa: {list(data[0])[:10] if isinstance(data[0], dict) else type(data[0])}")
+    for item in data:
         sym = item.get("symbol")
         try:
             rows = []
@@ -97,7 +123,7 @@ def vci_fetch_all(tickers):
             res.update(vci_fetch_batch(chunk))
         except Exception as e:  # noqa: BLE001
             fails += 1
-            print(f"[VCI] lỗi nhóm {i // VCI_BATCH + 1}: {str(e)[:120]}")
+            _diag(f"lỗi nhóm {i // VCI_BATCH + 1}: {type(e).__name__} {str(e)[:100]}")
         time.sleep(0.5)
     print(f"[VCI] có dữ liệu {len(res)}/{len(tickers)} mã" + (f", {fails} nhóm lỗi" if fails else ""))
     return res
@@ -232,6 +258,8 @@ def main():
 
     msg = f"Hoàn thành: {ok}/{len(stocks)} mã ({n_vci} mã có nến từ VCI). Lỗi: {', '.join(failed) or 'không'}"
     print("\n" + msg)
+    if VCI_DIAG:
+        msg += "\n\nChẩn đoán VCI:\n- " + "\n- ".join(VCI_DIAG)
     summary = os.environ.get("GITHUB_STEP_SUMMARY")
     if summary:
         with open(summary, "a", encoding="utf-8") as f:
