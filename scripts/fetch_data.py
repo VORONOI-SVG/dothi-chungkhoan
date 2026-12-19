@@ -70,10 +70,34 @@ def _valid(o, h, l, c, v):
     return all(math.isfinite(x) for x in (o, h, l, c, v)) and min(o, h, l, c) > 0 and v > 0 and h >= l
 
 
-def vci_fetch_batch(symbols):
+def _payload(symbols, variant):
+    now = int(time.time())
+    end_today = int(datetime.now(VN_TZ).replace(hour=23, minute=59, second=59, microsecond=0).timestamp())
+    to = [now + 86400, end_today, now, str(end_today)][variant]
+    return {"timeFrame": "ONE_DAY", "symbols": symbols, "countBack": VCI_BACK, "to": to}
+
+
+VCI_VARIANT = 0        # kiểu tham số "to" dùng được (dò tự động ở vci_probe)
+
+
+def vci_probe():
+    """Thử vài cách đặt tham số trên 1 mã để tìm cách VCI chấp nhận."""
+    global VCI_VARIANT
+    for v in range(4):
+        try:
+            VCI_VARIANT = v
+            if vci_fetch_batch(["ACB"], quiet=True):
+                _diag(f"dò tham số: kiểu {v} dùng được")
+                return True
+        except Exception as e:  # noqa: BLE001
+            _diag(f"kiểu {v}: {type(e).__name__} {str(e)[:60]}")
+    VCI_VARIANT = 0
+    return False
+
+
+def vci_fetch_batch(symbols, quiet=False):
     """Gọi VCI cho một nhóm mã. Trả về {mã: [[ngày,o,h,l,c,v],...]} (chỉ các mã có dữ liệu)."""
-    body = json.dumps({"timeFrame": "ONE_DAY", "symbols": symbols, "countBack": VCI_BACK,
-                       "to": int(time.time()) + 86400}).encode()
+    body = json.dumps(_payload(symbols, VCI_VARIANT)).encode()
     req = urllib.request.Request(VCI_URL, data=body, method="POST", headers={
         "Content-Type": "application/json", "Accept": "application/json",
         "Origin": "https://trading.vietcap.com.vn", "Referer": "https://trading.vietcap.com.vn/",
@@ -83,7 +107,8 @@ def vci_fetch_batch(symbols):
         with urllib.request.urlopen(req, timeout=30) as r:
             raw = r.read().decode("utf-8", "replace")
     except urllib.error.HTTPError as e:
-        _diag(f"HTTP {e.code}: {e.read().decode('utf-8', 'replace')[:150]!r}")
+        if not quiet:
+            _diag(f"HTTP {e.code}: {e.read().decode('utf-8', 'replace')[-300:]!r}")
         raise
     try:
         data = json.loads(raw)
@@ -116,16 +141,35 @@ def vci_fetch_batch(symbols):
 
 
 def vci_fetch_all(tickers):
-    res, fails = {}, 0
+    from concurrent.futures import ThreadPoolExecutor
+    res = {}
+    if not vci_probe():
+        _diag("VCI từ chối mọi kiểu tham số thử — bỏ qua VCI")
+        return res
+    batch_ok = True
     for i in range(0, len(tickers), VCI_BATCH):
         chunk = tickers[i:i + VCI_BATCH]
         try:
             res.update(vci_fetch_batch(chunk))
         except Exception as e:  # noqa: BLE001
-            fails += 1
-            _diag(f"lỗi nhóm {i // VCI_BATCH + 1}: {type(e).__name__} {str(e)[:100]}")
-        time.sleep(0.5)
-    print(f"[VCI] có dữ liệu {len(res)}/{len(tickers)} mã" + (f", {fails} nhóm lỗi" if fails else ""))
+            batch_ok = False
+            break
+        time.sleep(0.3)
+    if not batch_ok:                      # gọi nhóm bị từ chối => gọi từng mã, 6 luồng
+        _diag("gọi nhóm bị từ chối, chuyển sang gọi từng mã")
+        res = {}
+
+        def one(t):
+            for attempt in range(2):
+                try:
+                    return vci_fetch_batch([t], quiet=True)
+                except Exception:  # noqa: BLE001
+                    time.sleep(1)
+            return {}
+        with ThreadPoolExecutor(6) as ex:
+            for r in ex.map(one, tickers):
+                res.update(r)
+    print(f"[VCI] có dữ liệu {len(res)}/{len(tickers)} mã")
     return res
 
 
