@@ -31,7 +31,9 @@ RETRIES = 3
 MIN_KEEP_RATIO = 0.9   # ít hơn 90% số mã của lần trước => báo lỗi, không commit
 # Yahoo chủ yếu có hậu tố .VN; .HN thử thêm cho HNX/UPCOM (có thể không có dữ liệu)
 SUFFIXES = {"HOSE": [".VN"], "HNX": [".VN", ".HN"], "UPCOM": [".VN", ".HN"]}
-VCI_URL = "https://trading.vietcap.com.vn/api/chart/OHLCChart/gap"
+VCI_URLS = ["https://trading.vietcap.com.vn/api/chart/OHLCChart/gap-chart",
+            "https://trading.vietcap.com.vn/api/chart/OHLCChart/gap"]
+VCI_URL = VCI_URLS[0]
 VCI_BACK = 15          # số nến gần nhất lấy từ VCI mỗi lần (đủ bù vài ngày bị lỡ)
 VCI_BATCH = 40         # số mã mỗi lần gọi
 FULL_REFRESH = os.environ.get("FULL_REFRESH") == "1"   # =1: tải lại toàn bộ lịch sử từ Yahoo rồi chồng VCI lên
@@ -61,7 +63,7 @@ VCI_DIAG = []   # vài dòng chẩn đoán đầu tiên, in ra cuối log + tran
 
 
 def _diag(msg):
-    if len(VCI_DIAG) < 4:
+    if len(VCI_DIAG) < 8:
         VCI_DIAG.append(msg)
     print("[VCI] " + msg)
 
@@ -82,16 +84,17 @@ VCI_VARIANT = 0        # kiểu tham số "to" dùng được (dò tự động 
 
 def vci_probe():
     """Thử vài cách đặt tham số trên 1 mã để tìm cách VCI chấp nhận."""
-    global VCI_VARIANT
-    for v in range(4):
-        try:
-            VCI_VARIANT = v
-            if vci_fetch_batch(["ACB"], quiet=True):
-                _diag(f"dò tham số: kiểu {v} dùng được")
-                return True
-        except Exception as e:  # noqa: BLE001
-            _diag(f"kiểu {v}: {type(e).__name__} {str(e)[:60]}")
-    VCI_VARIANT = 0
+    global VCI_VARIANT, VCI_URL
+    for u in VCI_URLS:
+        for v in range(4):
+            try:
+                VCI_URL, VCI_VARIANT = u, v
+                if vci_fetch_batch(["ACB"], quiet=True):
+                    _diag(f"dò tham số: {u.rsplit('/', 1)[-1]} kiểu {v} dùng được")
+                    return True
+            except Exception as e:  # noqa: BLE001
+                _diag(f"{u.rsplit('/', 1)[-1]} kiểu {v}: {type(e).__name__} {str(e)[:50]}")
+    VCI_URL, VCI_VARIANT = VCI_URLS[0], 0
     return False
 
 
