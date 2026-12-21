@@ -435,6 +435,7 @@ function build() {
   panes[1].el.appendChild(cv);
   panes[1].cv = cv; panes[1].ctx = cv.getContext('2d');
   new ResizeObserver(() => { sizeCanvas(); scheduleBands(); }).observe(panes[1].el);
+  mainChart.timeScale().subscribeVisibleLogicalRangeChange(() => syncScaleWidths(false));
 
   linkCharts();
   mainReady = true;
@@ -603,6 +604,24 @@ function drawBands() {
 }
 
 /* ══════════ RENDER ══════════ */
+/* Giữ 3 trục giá cùng bề rộng để nến + 2 panel thẳng hàng theo đường đứng:
+   đo bề rộng thật của từng trục, lấy giá trị lớn nhất rồi áp cho cả ba (chỉ tăng; đặt lại khi đổi mã). */
+let _wMax = 0, _wTimer = null;
+function syncScaleWidths(reset) {
+  if (!mainChart || !panes.length) return;
+  const all = [mainChart, ...panes.map(p => p.chart)];
+  if (reset) {
+    _wMax = CFG.priceScaleWidth;
+    all.forEach(c => c.applyOptions({ rightPriceScale: { minimumWidth: _wMax } }));
+  }
+  clearTimeout(_wTimer);
+  _wTimer = setTimeout(() => {
+    let m = _wMax;
+    all.forEach(c => { try { m = Math.max(m, c.priceScale('right').width()); } catch (e) {} });
+    if (m !== _wMax) { _wMax = m; all.forEach(c => c.applyOptions({ rightPriceScale: { minimumWidth: m } })); }
+  }, 120);
+}
+
 window.renderIndicators = function (candles, full) {
   if (!mainReady) return;
   if (!candles || !candles.length) return;
@@ -676,6 +695,7 @@ window.renderIndicators = function (candles, full) {
 
   paintLegends(null);
   scheduleBands();
+  syncScaleWidths(true);
 };
 
 /* Cho bộ lọc (screener.js) hỏi trạng thái AIR Vortex ADX ở nến cuối:
