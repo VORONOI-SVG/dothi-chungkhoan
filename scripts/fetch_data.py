@@ -39,6 +39,14 @@ VCI_BATCH = 40         # số mã mỗi lần gọi
 FULL_REFRESH = os.environ.get("FULL_REFRESH") == "1"   # =1: tải lại toàn bộ lịch sử từ Yahoo rồi chồng VCI lên
 NAME_FIX = {"KHG": "Khải Hoàn Land", "GMD": "Gemadept"}
 VN_TZ = timezone(timedelta(hours=7))
+# 299 cổ phiếu niêm yết trên HNX chuyển sang HOSE từ phiên 28/12/2026 (UPCoM giữ nguyên trên HNX).
+HNX_TO_HOSE_FROM = "2026-12-28"
+
+
+def effective_exchange(ex):
+    if ex == "HNX" and datetime.now(VN_TZ).strftime("%Y-%m-%d") >= HNX_TO_HOSE_FROM:
+        return "HOSE"
+    return ex
 # Mã bổ sung (chưa có trong fetch_stocks.py). Muốn thêm mã mới thì thêm vào đây.
 # Yahoo có thể không có dữ liệu một số mã; xem log của Actions để biết mã nào thất bại.
 EXTRA_STOCKS = [
@@ -55,7 +63,7 @@ def unique_stocks():
             print(f"[cảnh báo] trùng mã {t}, bỏ qua")
             continue
         seen.add(t)
-        out.append((t, NAME_FIX.get(t, name), ex))
+        out.append((t, NAME_FIX.get(t, name), effective_exchange(ex)))
     return out
 
 
@@ -90,7 +98,7 @@ def vci_probe():
         for v in range(4):
             try:
                 VCI_URL, VCI_VARIANT = u, v
-                if vci_fetch_batch(["ACB"], quiet=True):
+                if vci_fetch_batch(["ACB"], quiet=(v > 0 or u != VCI_URLS[0])):
                     _diag(f"dò tham số: {u.rsplit('/', 1)[-1]} kiểu {v} dùng được")
                     return True
             except Exception as e:  # noqa: BLE001
