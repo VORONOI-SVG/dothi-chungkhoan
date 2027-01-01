@@ -43,6 +43,58 @@ VN_TZ = timezone(timedelta(hours=7))
 HNX_TO_HOSE_FROM = "2026-12-28"
 
 
+ORIG_EX = {}     # mã -> sàn gốc trong danh sách (trước khi đổi HNX->HOSE), dùng để tính biên độ giá
+
+
+def seam_limit(ex, date):
+    """Biên độ giá tối đa của một phiên (cộng dung sai). Nhảy giá vượt mức này là lỗi ghép dữ liệu."""
+    if ex == "UPCOM":
+        lim = 0.15
+    elif ex == "HNX":
+        lim = 0.10 if date < HNX_TO_HOSE_FROM else 0.07
+    else:
+        lim = 0.07
+    return lim + 0.008
+
+
+def repair_seams(candles, ex, window=250, max_fix=3):
+    """Nối lại các chỗ nhảy giá không thể có thật (ví dụ lịch sử cũ chưa điều chỉnh sau chia cổ tức /
+    phát hành thêm, trong khi nến mới đã điều chỉnh): nhân các nến TRƯỚC chỗ nhảy với hệ số để liền mạch.
+    - Chỉ xét `window` nến gần nhất.
+    - Bỏ qua nến lỗi đơn lẻ (nhảy lên rồi nhảy xuống lại trong vòng 3 nến).
+    - Quá `max_fix` chỗ nhảy => dữ liệu mã đó không đáng tin, giữ nguyên.
+    Trả về (danh sách mới, số chỗ đã sửa)."""
+    n = len(candles)
+    if n < 3:
+        return candles, 0
+    cand = []                                   # (chỉ số nến, hệ số g = mở cửa / đóng cửa hôm trước)
+    for i in range(max(1, n - window), n):
+        prev_c, o = candles[i - 1][4], candles[i][1]
+        if prev_c and o:
+            g = o / prev_c
+            if abs(g - 1) > seam_limit(ex, candles[i][0]):
+                cand.append((i, g))
+    glitch = set()
+    for x in range(len(cand)):
+        for y in range(x + 1, len(cand)):
+            (i, g1), (j, g2) = cand[x], cand[y]
+            if j - i <= 3 and abs(math.log(g1) + math.log(g2)) < 0.06:
+                glitch.update((i, j))
+    cand = [(i, g) for i, g in cand if i not in glitch]
+    if not cand or len(cand) > max_fix:
+        return candles, 0
+    fac, f, k = [1.0] * n, 1.0, len(cand) - 1    # cand tăng dần theo i; đi từ nến mới về cũ
+    for i in range(n - 1, -1, -1):
+        fac[i] = f
+        if k >= 0 and cand[k][0] == i:
+            f *= cand[k][1]
+            k -= 1
+    out = []
+    for c, m in zip(candles, fac):
+        out.append(c if m == 1.0 else [c[0], round(c[1] * m, 2), round(c[2] * m, 2), round(c[3] * m, 2), round(c[4] * m, 2), c[5]])
+    return out, len(cand)
+
+
 def effective_exchange(ex):
     if ex == "HNX" and datetime.now(VN_TZ).strftime("%Y-%m-%d") >= HNX_TO_HOSE_FROM:
         return "HOSE"
@@ -63,6 +115,7 @@ def unique_stocks():
             print(f"[cảnh báo] trùng mã {t}, bỏ qua")
             continue
         seen.add(t)
+        ORIG_EX[t] = ex
         out.append((t, NAME_FIX.get(t, name), effective_exchange(ex)))
     return out
 
@@ -286,7 +339,7 @@ def main():
         print(f"[VCI] không dùng được: {e}")
         vci = {}
 
-    ok, failed, n_vci = 0, [], 0
+    ok, failed, n_vci, seams = 0, [], 0, []
     for i, (ticker, name, ex) in enumerate(stocks, 1):
         print(f"[{i}/{len(stocks)}] {ticker}...", end=" ", flush=True)
         candles, info = None, ""
@@ -314,6 +367,10 @@ def main():
             if candles:
                 n_vci += 1
         if candles:
+            candles, n_fix = repair_seams(candles, ORIG_EX.get(ticker, ex))
+            if n_fix:
+                info = f"{info} [nối lại {n_fix} chỗ nhảy giá]"
+                seams.append(ticker)
             write_json(DATA / f"{ticker}.json", candles, separators=(",", ":"))
             manifest[ticker] = {"name": name, "exchange": ex,
                                 "last_updated": now, "candles_count": len(candles),
@@ -328,7 +385,7 @@ def main():
 
     write_json(DATA / "manifest.json", manifest, indent=2)
 
-    msg = f"Hoàn thành: {ok}/{len(stocks)} mã ({n_vci} mã có nến từ VCI). Lỗi: {', '.join(failed) or 'không'}"
+    msg = f"Hoàn thành: {ok}/{len(stocks)} mã ({n_vci} mã có nến từ VCI). Lỗi: {', '.join(failed) or 'không'}" + (f". Đã nối lại chỗ nhảy giá ở {len(seams)} mã: {', '.join(seams[:40])}" if seams else "")
     print("\n" + msg)
     if VCI_DIAG:
         msg += "\n\nChẩn đoán VCI:\n- " + "\n- ".join(VCI_DIAG)
