@@ -26,7 +26,9 @@ from fetch_stocks import STOCKS  # an toàn: file cũ chỉ chạy main() khi ch
 import yfinance as yf
 
 DATA = HERE.parent / "data"
-PERIOD = "5y"          # nút 3N/10N cần nhiều hơn 1y; đặt "3y" nếu muốn repo nhẹ hơn
+# Lấy TOÀN BỘ lịch sử ("max") để chỉ báo AIR Vortex ADX khớp TradingView: chỉ báo chuẩn hóa theo
+# min/max lũy kế từ nến đầu tiên, nên lịch sử ngắn hơn TradingView sẽ cho màu thanh khác ở vài nến.
+PERIOD = os.environ.get("YF_PERIOD", "max")
 RETRIES = 3
 MIN_KEEP_RATIO = 0.9   # ít hơn 90% số mã của lần trước => báo lỗi, không commit
 # Yahoo chủ yếu có hậu tố .VN; .HN thử thêm cho HNX/UPCOM (có thể không có dữ liệu)
@@ -234,7 +236,7 @@ def vci_only_history(ticker):
         return None
     for attempt in range(3):
         try:
-            rows = vci_fetch_batch([ticker], quiet=True, back=1300).get(ticker)
+            rows = vci_fetch_batch([ticker], quiet=True, back=6000).get(ticker)
             if rows:
                 rows = [[d, round(o * VCI_SCALE, 4), round(h * VCI_SCALE, 4), round(l * VCI_SCALE, 4),
                          round(c * VCI_SCALE, 4), v] for d, o, h, l, c, v in rows]
@@ -344,7 +346,9 @@ def main():
         print(f"[{i}/{len(stocks)}] {ticker}...", end=" ", flush=True)
         candles, info = None, ""
         base = None
-        if not FULL_REFRESH:
+        # Chỉ dùng lịch sử sẵn có khi lần trước đã tải đủ lịch sử (cờ full_history); lần đầu sau khi
+        # đổi sang "max" sẽ tự tải lại toàn bộ từ Yahoo.
+        if not FULL_REFRESH and manifest.get(ticker, {}).get("full_history"):
             try:
                 base = json.loads((DATA / f"{ticker}.json").read_text(encoding="utf-8"))
             except Exception:  # noqa: BLE001
@@ -354,8 +358,10 @@ def main():
             if merged and len(merged) >= 2:
                 candles, info = merged, "VCI"
                 n_vci += 1
+        full_hist = candles is not None                  # lịch sử sẵn có đã là bản đầy đủ
         if candles is None:                              # 2) Yahoo (đủ lịch sử), rồi chồng VCI nếu khớp
             candles, info = fetch_candles(ticker, ex)
+            full_hist = bool(candles)
             if candles and ticker in vci:
                 merged = merge_vci(candles, drop_unfinished_bar([list(c) for c in vci[ticker]]))
                 if merged:
@@ -374,7 +380,7 @@ def main():
             write_json(DATA / f"{ticker}.json", candles, separators=(",", ":"))
             manifest[ticker] = {"name": name, "exchange": ex,
                                 "last_updated": now, "candles_count": len(candles),
-                                "last_bar": candles[-1][0]}
+                                "last_bar": candles[-1][0], "full_history": bool(full_hist)}
             ok += 1
             print(f"OK ({len(candles)} ngày, {info})")
         else:
