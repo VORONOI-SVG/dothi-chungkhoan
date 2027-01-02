@@ -2,7 +2,7 @@
   "AAA": {
     "name": "An Phát Bioplastics",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 2927,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -10,7 +10,7 @@
   "ACB": {
     "name": "Á Châu",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 1471,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -18,7 +18,7 @@
   "ADG": {
     "name": "Clever Group",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 1348,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -26,7 +26,7 @@
   "AGG": {
     "name": "An Gia",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 1700,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -34,7 +34,7 @@
   "AGR": {
     "name": "Agribank Securities",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 4138,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -42,7 +42,7 @@
   "ANV": {
     "name": "Nam Việt",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 4038,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -50,7 +50,7 @@
   "ASM": {
     "name": "Sao Mai",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 4137,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -58,7 +58,7 @@
   "ASP": {
     "name": "Dầu khí An Pha",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 4112,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -66,7 +66,7 @@
   "AST": {
     "name": "Taseco Airs",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 2170,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -74,7 +74,7 @@
   "BCE": {
     "name": "Xây dựng Bình Dương",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 4027,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -82,7 +82,7 @@
   "BCM": {
     "name": "Becamex",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 1417,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -90,7 +90,7 @@
   "BFC": {
     "name": "Phân bón Bình Điền",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 2744,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -98,7 +98,7 @@
   "BHN": {
     "name": "Habeco",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 2316,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -106,7 +106,7 @@
   "BIC": {
     "name": "Bảo hiểm BIDV",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 3513,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -114,7 +114,7 @@
   "BID": {
     "name": "BIDV",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 3162,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -122,7 +122,7 @@
   "BMC": {
     "name": "Khoáng sản Bình Định",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 3614,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -130,7 +130,7 @@
   "BMI": {
     "name": "Bảo Minh",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 4132,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -138,7 +138,7 @@
   "BMP": {
     "name": "Nhựa Bình Minh",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 3616,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -146,7 +146,7 @@
   "BRC": {
     "name": "Cao su Bến Thành",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 2947,
     "last_bar": "2026-12-30",
     "full_history": true
@@ -154,7 +154,7 @@
   "BSI": {
     "name": "BSC Securities",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 3713,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -162,7 +162,7 @@
   "BSR": {
     "name": "Lọc hóa dầu Bình Sơn",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 484,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -170,7 +170,7 @@
   "BTP": {
     "name": "Nhiệt điện Bà Rịa",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 4102,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -178,7 +178,7 @@
   "BVH": {
     "name": "Bảo Việt",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 4136,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -186,7 +186,7 @@
   "BWE": {
     "name": "Biwase",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 2303,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -194,7 +194,7 @@
   "C32": {
     "name": "Đầu tư Xây dựng 3-2",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 3384,
     "last_bar": "2026-12-16",
     "full_history": true
@@ -202,7 +202,7 @@
   "C47": {
     "name": "Xây dựng 47",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 3684,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -210,7 +210,7 @@
   "CCI": {
     "name": "Đầu tư Phát triển Củ Chi",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 3230,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -218,7 +218,7 @@
   "CCL": {
     "name": "Dầu khí Cửu Long",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 3852,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -226,7 +226,7 @@
   "CDC": {
     "name": "Chương Dương",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 3825,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -234,7 +234,7 @@
   "CIG": {
     "name": "COMA 18",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 3594,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -242,7 +242,7 @@
   "CII": {
     "name": "Hạ tầng TP.HCM",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 3617,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -250,7 +250,7 @@
   "CKG": {
     "name": "Xây dựng Kiên Giang",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 1649,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -258,7 +258,7 @@
   "CLC": {
     "name": "Thuốc lá Cát Lợi",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 3841,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -266,7 +266,7 @@
   "CLL": {
     "name": "Cảng Cát Lái",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 2777,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -274,7 +274,7 @@
   "CMG": {
     "name": "Công nghệ CMC",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 4119,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -282,7 +282,7 @@
   "CMV": {
     "name": "Thương nghiệp Cà Mau",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 2561,
     "last_bar": "2026-12-30",
     "full_history": true
@@ -290,7 +290,7 @@
   "CNG": {
     "name": "CNG Việt Nam",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 3692,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -298,7 +298,7 @@
   "COM": {
     "name": "Vật tư Xăng dầu",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 2615,
     "last_bar": "2026-12-25",
     "full_history": true
@@ -306,7 +306,7 @@
   "CRE": {
     "name": "Cen Land",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 2023,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -314,7 +314,7 @@
   "CSM": {
     "name": "Cao su Miền Nam",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 4126,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -322,7 +322,7 @@
   "CSV": {
     "name": "Hóa chất Cơ bản miền Nam",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 2877,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -330,7 +330,7 @@
   "CTD": {
     "name": "Coteccons",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 4079,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -338,7 +338,7 @@
   "CTF": {
     "name": "City Auto",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 2311,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -346,7 +346,7 @@
   "CTG": {
     "name": "VietinBank",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 4135,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -354,7 +354,7 @@
   "CTI": {
     "name": "Cường Thuận IDICO",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 4051,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -362,7 +362,7 @@
   "CTR": {
     "name": "Công trình Viettel",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 1203,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -370,7 +370,7 @@
   "CTS": {
     "name": "VietinBank Securities",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 2931,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -378,7 +378,7 @@
   "CVT": {
     "name": "CMC Tiles",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 1726,
     "last_bar": "2026-12-22",
     "full_history": true
@@ -386,7 +386,7 @@
   "D2D": {
     "name": "Phát triển Đô thị công nghiệp số 2",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 3959,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -394,7 +394,7 @@
   "DAH": {
     "name": "Đông Á Hotel",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 2492,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -402,7 +402,7 @@
   "DAT": {
     "name": "Đầu tư Du lịch Phát triển Thủy sản",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 1823,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -410,7 +410,7 @@
   "DBC": {
     "name": "Dabaco",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 1808,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -418,7 +418,7 @@
   "DBD": {
     "name": "Dược - Trang thiết bị Y tế Bình Định",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 2077,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -426,7 +426,7 @@
   "DBT": {
     "name": "Dược phẩm Bến Tre",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 1426,
     "last_bar": "2026-12-28",
     "full_history": true
@@ -434,7 +434,7 @@
   "DC4": {
     "name": "DIC số 4",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 1413,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -442,7 +442,7 @@
   "DCL": {
     "name": "Dược phẩm Cửu Long",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 4015,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -450,7 +450,7 @@
   "DCM": {
     "name": "Phân bón Dầu khí Cà Mau",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 2875,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -458,7 +458,7 @@
   "DGC": {
     "name": "Hóa chất Đức Giang",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 1568,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -466,7 +466,7 @@
   "DGW": {
     "name": "Digiworld",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 2785,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -474,7 +474,7 @@
   "DHA": {
     "name": "Hóa An",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 4127,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -482,7 +482,7 @@
   "DHC": {
     "name": "Đông Hải Bến Tre",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 4016,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -490,7 +490,7 @@
   "DHG": {
     "name": "Dược Hậu Giang",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 4132,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -498,7 +498,7 @@
   "DHM": {
     "name": "Thương mại và Khai thác Khoáng sản Dương Hiếu",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 3485,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -506,7 +506,7 @@
   "DIG": {
     "name": "DIC Corp",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 4134,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -514,7 +514,7 @@
   "DLG": {
     "name": "Đức Long Gia Lai",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 4050,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -522,7 +522,7 @@
   "DMC": {
     "name": "Dược phẩm Domesco",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 3429,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -530,7 +530,7 @@
   "DPG": {
     "name": "Đạt Phương",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 2097,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -538,7 +538,7 @@
   "DPM": {
     "name": "Phân bón Hóa chất Dầu khí",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 4134,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -546,7 +546,7 @@
   "DPR": {
     "name": "Cao su Đồng Phú",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 3583,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -554,7 +554,7 @@
   "DQC": {
     "name": "Bóng đèn Điện Quang",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 4120,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -562,7 +562,7 @@
   "DRC": {
     "name": "Cao su Đà Nẵng",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 4135,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -570,7 +570,7 @@
   "DTL": {
     "name": "Đại Thiên Lộc",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 3317,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -578,7 +578,7 @@
   "DTT": {
     "name": "Thương mại Thành Tài",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 2045,
     "last_bar": "2026-12-28",
     "full_history": true
@@ -586,7 +586,7 @@
   "DVP": {
     "name": "Cảng Đình Vũ",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 4033,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -594,7 +594,7 @@
   "DXG": {
     "name": "Đất Xanh Group",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 4133,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -602,7 +602,7 @@
   "DXS": {
     "name": "Đất Xanh Services",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 1304,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -610,7 +610,7 @@
   "EIB": {
     "name": "Eximbank",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 4133,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -618,7 +618,7 @@
   "ELC": {
     "name": "Công nghệ Elcom",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 3877,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -626,7 +626,7 @@
   "EVE": {
     "name": "Everpia",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 3726,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -634,7 +634,7 @@
   "EVF": {
     "name": "Tài chính Điện lực",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 1225,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -642,7 +642,7 @@
   "EVG": {
     "name": "Tập đoàn Everland",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 2332,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -650,7 +650,7 @@
   "FCM": {
     "name": "Khoáng sản Fecon",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 3328,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -658,7 +658,7 @@
   "FCN": {
     "name": "Fecon",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 3534,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -666,7 +666,7 @@
   "FDC": {
     "name": "Ngoại thương Ngoại doanh HCM",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 3026,
     "last_bar": "2026-12-30",
     "full_history": true
@@ -674,7 +674,7 @@
   "FIR": {
     "name": "Địa ốc First Real",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 1994,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -682,7 +682,7 @@
   "FIT": {
     "name": "Tập đoàn F.I.T",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 2776,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -690,7 +690,7 @@
   "FMC": {
     "name": "Thực phẩm Sao Ta",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 4104,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -698,7 +698,7 @@
   "FPT": {
     "name": "Tập đoàn FPT",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 4132,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -706,7 +706,7 @@
   "FRT": {
     "name": "FPT Retail",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 2115,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -714,7 +714,7 @@
   "FTS": {
     "name": "FPT Securities",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 2424,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -722,7 +722,7 @@
   "GAS": {
     "name": "PV Gas",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 3584,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -730,7 +730,7 @@
   "GDT": {
     "name": "Gỗ Đức Thành",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 3963,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -738,7 +738,7 @@
   "GEG": {
     "name": "Điện Gia Lai",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 1774,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -746,7 +746,7 @@
   "GEX": {
     "name": "Tập đoàn GELEX",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 2173,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -754,7 +754,7 @@
   "GIL": {
     "name": "Sản xuất Kinh doanh Xuất nhập khẩu Bình Thạnh",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 4019,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -762,7 +762,7 @@
   "GMD": {
     "name": "Gemadept",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 3615,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -770,7 +770,7 @@
   "GMH": {
     "name": "Minh Hưng Quảng Trị",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 1095,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -778,7 +778,7 @@
   "GSP": {
     "name": "Vận tải Dầu khí Quảng Ngãi",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 3603,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -786,7 +786,7 @@
   "GTA": {
     "name": "Gỗ Thuận An",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 3496,
     "last_bar": "2026-12-25",
     "full_history": true
@@ -794,7 +794,7 @@
   "GVR": {
     "name": "Tập đoàn Công nghiệp Cao su Việt Nam",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 1654,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -802,7 +802,7 @@
   "HAG": {
     "name": "Hoàng Anh Gia Lai",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 4132,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -810,7 +810,7 @@
   "HAH": {
     "name": "Vận tải và Xếp dỡ Hải An",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 2888,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -818,7 +818,7 @@
   "HAP": {
     "name": "Tập đoàn Hapaco",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 4086,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -826,7 +826,7 @@
   "HAR": {
     "name": "Bất động sản An Dương Thảo Điền",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 3411,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -834,7 +834,7 @@
   "HAS": {
     "name": "Haseco",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 3439,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -842,7 +842,7 @@
   "HAX": {
     "name": "Ô tô Hàng Xanh",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 3902,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -850,7 +850,7 @@
   "HCD": {
     "name": "Đầu tư Sản xuất và Thương mại HCD",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 2561,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -858,7 +858,7 @@
   "HCM": {
     "name": "HSC Securities",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 4131,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -866,7 +866,7 @@
   "HDB": {
     "name": "HDBank",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 2183,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -874,7 +874,7 @@
   "HDC": {
     "name": "Phát triển Nhà Bà Rịa - Vũng Tàu",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 4073,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -882,7 +882,7 @@
   "HDG": {
     "name": "Tập đoàn Hà Đô",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 4089,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -890,7 +890,7 @@
   "HHP": {
     "name": "Giấy Hải Phòng",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 1421,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -898,7 +898,7 @@
   "HHS": {
     "name": "Hoàng Huy Đầu tư Dịch vụ",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 3615,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -906,7 +906,7 @@
   "HHV": {
     "name": "Đầu tư Hạ tầng Giao thông Đèo Cả",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 1221,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -914,7 +914,7 @@
   "HID": {
     "name": "Halcom Việt Nam",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 2553,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -922,7 +922,7 @@
   "HII": {
     "name": "An Tiến Industries",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 2318,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -930,7 +930,7 @@
   "HMC": {
     "name": "Kim khí TP.HCM",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 4067,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -938,7 +938,7 @@
   "HPG": {
     "name": "Tập đoàn Hòa Phát",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 4133,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -946,7 +946,7 @@
   "HPX": {
     "name": "Hải Phát Investment",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 1925,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -954,7 +954,7 @@
   "HQC": {
     "name": "Địa ốc Hoàng Quân",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 3969,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -962,7 +962,7 @@
   "HRC": {
     "name": "Cao su Hòa Bình",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 3028,
     "last_bar": "2026-12-30",
     "full_history": true
@@ -970,7 +970,7 @@
   "HSG": {
     "name": "Tập đoàn Hoa Sen",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 4132,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -978,7 +978,7 @@
   "HSL": {
     "name": "Đầu tư Phát triển Thực phẩm Sao Vàng",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 2102,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -986,7 +986,7 @@
   "HT1": {
     "name": "Xi măng Hà Tiên 1",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 4129,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -994,7 +994,7 @@
   "HTG": {
     "name": "May Hòa Thọ",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 776,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -1002,7 +1002,7 @@
   "HTI": {
     "name": "Đầu tư Phát triển Hạ tầng IDICO",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 3830,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -1010,7 +1010,7 @@
   "HTL": {
     "name": "Kỹ thuật và Ô tô Trường Long",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 2950,
     "last_bar": "2026-12-30",
     "full_history": true
@@ -1018,7 +1018,7 @@
   "HTN": {
     "name": "Hưng Thịnh Incons",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 1974,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -1026,7 +1026,7 @@
   "HTV": {
     "name": "Vận tải Hà Tiên",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 3472,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -1034,7 +1034,7 @@
   "HU1": {
     "name": "HUD1",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 2659,
     "last_bar": "2026-12-28",
     "full_history": true
@@ -1042,7 +1042,7 @@
   "HUB": {
     "name": "Xây lắp Thừa Thiên Huế",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 1871,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -1050,7 +1050,7 @@
   "HVH": {
     "name": "Đầu tư và Công nghệ HVC",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 1961,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -1058,7 +1058,7 @@
   "HVN": {
     "name": "Vietnam Airlines",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 1860,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -1066,7 +1066,7 @@
   "IDI": {
     "name": "Đầu tư và Phát triển Đa Quốc Gia",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 3798,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -1074,7 +1074,7 @@
   "IJC": {
     "name": "Phát triển Hạ tầng Becamex IJC",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 3927,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -1082,7 +1082,7 @@
   "ILB": {
     "name": "Cảng ICD Tân Cảng Long Bình",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 1772,
     "last_bar": "2026-12-30",
     "full_history": true
@@ -1090,7 +1090,7 @@
   "IMP": {
     "name": "Dược phẩm Imexpharm",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 4051,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -1098,7 +1098,7 @@
   "ITC": {
     "name": "Đầu tư và Kinh doanh Nhà",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 4068,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -1106,7 +1106,7 @@
   "ITD": {
     "name": "Công nghệ Tiên Phong",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 3675,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -1114,7 +1114,7 @@
   "KBC": {
     "name": "Đô thị Kinh Bắc",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 4129,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -1122,7 +1122,7 @@
   "KDC": {
     "name": "Tập đoàn KIDO",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 3610,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -1130,7 +1130,7 @@
   "KDH": {
     "name": "Nhà Khang Điền",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 4129,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -1138,7 +1138,7 @@
   "KHG": {
     "name": "Khải Hoàn Land",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 1304,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -1146,7 +1146,7 @@
   "KHP": {
     "name": "Điện lực Khánh Hòa",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 4096,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -1154,7 +1154,7 @@
   "KMR": {
     "name": "Mirae",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 4128,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -1162,7 +1162,7 @@
   "KOS": {
     "name": "KOSY",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 1806,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -1170,7 +1170,7 @@
   "KSB": {
     "name": "Khoáng sản và Xây dựng Bình Dương",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 4014,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -1178,7 +1178,7 @@
   "L10": {
     "name": "LILAMA 10",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 2893,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -1186,7 +1186,7 @@
   "LPB": {
     "name": "LienVietPostBank",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 1492,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -1194,7 +1194,7 @@
   "LSS": {
     "name": "Lam Sơn Sugar",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 4126,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -1202,7 +1202,7 @@
   "MBB": {
     "name": "MB Bank",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 3710,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -1210,7 +1210,7 @@
   "MSN": {
     "name": "Masan Group",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 4124,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -1218,7 +1218,7 @@
   "MWG": {
     "name": "Mobile World",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 3041,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -1226,7 +1226,7 @@
   "NAF": {
     "name": "Nafoods",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 2739,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -1234,7 +1234,7 @@
   "NKG": {
     "name": "Nam Kim Steel",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 3903,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -1242,7 +1242,7 @@
   "NLG": {
     "name": "Nam Long",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 3332,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -1250,7 +1250,7 @@
   "NVL": {
     "name": "Novaland",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 2429,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -1258,7 +1258,7 @@
   "OCB": {
     "name": "OCB",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 1436,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -1266,7 +1266,7 @@
   "OGC": {
     "name": "Ocean Group",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 4076,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -1274,7 +1274,7 @@
   "PAN": {
     "name": "PAN Group",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 3430,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -1282,7 +1282,7 @@
   "PDR": {
     "name": "Phát Đạt",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 3876,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -1290,7 +1290,7 @@
   "PHR": {
     "name": "Phước Hòa Rubber",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 4097,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -1298,7 +1298,7 @@
   "PLX": {
     "name": "Petrolimex",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 2349,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -1306,7 +1306,7 @@
   "PNJ": {
     "name": "PNJ",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 4106,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -1314,7 +1314,7 @@
   "POW": {
     "name": "PV Power",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 1921,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -1322,7 +1322,7 @@
   "PPC": {
     "name": "Phả Lại Power",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 3596,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -1330,7 +1330,7 @@
   "PTB": {
     "name": "Phú Tài",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 3741,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -1338,7 +1338,7 @@
   "PVD": {
     "name": "PV Drilling",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 3594,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -1346,7 +1346,7 @@
   "PVT": {
     "name": "PVTrans",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 4115,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -1354,7 +1354,7 @@
   "REE": {
     "name": "REE Corp",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 4114,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -1362,7 +1362,7 @@
   "SAB": {
     "name": "Sabeco",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 2436,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -1370,7 +1370,7 @@
   "SBT": {
     "name": "SBT Sugar",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 4115,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -1378,7 +1378,7 @@
   "SCS": {
     "name": "SCS Airport",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 2033,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -1386,7 +1386,7 @@
   "SGN": {
     "name": "Sài Gòn Ground",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 2016,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -1394,7 +1394,7 @@
   "SHB": {
     "name": "SHBank",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 2651,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -1402,7 +1402,7 @@
   "SJS": {
     "name": "Sudico",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 3590,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -1410,7 +1410,7 @@
   "SMC": {
     "name": "SMC Steel",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 4091,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -1418,7 +1418,7 @@
   "SSB": {
     "name": "SeABank",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 1405,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -1426,7 +1426,7 @@
   "SSI": {
     "name": "SSI",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 4114,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -1434,7 +1434,7 @@
   "STB": {
     "name": "Sacombank",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 4114,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -1442,7 +1442,7 @@
   "STG": {
     "name": "Steraplast",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 3097,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -1450,7 +1450,7 @@
   "TCB": {
     "name": "Techcombank",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 2076,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -1458,7 +1458,7 @@
   "TCH": {
     "name": "Toàn Cầu",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 2476,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -1466,7 +1466,7 @@
   "TLH": {
     "name": "TLH Steel",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 4102,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -1474,7 +1474,7 @@
   "TMS": {
     "name": "Transimex",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 3682,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -1482,7 +1482,7 @@
   "TPB": {
     "name": "TPBank",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 2102,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -1490,7 +1490,7 @@
   "TVS": {
     "name": "Thiên Việt Sec",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 2840,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -1498,7 +1498,7 @@
   "VCB": {
     "name": "Vietcombank",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 4115,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -1506,7 +1506,7 @@
   "VCI": {
     "name": "Viet Capital Sec",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 2297,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -1514,7 +1514,7 @@
   "VDS": {
     "name": "Rồng Việt Sec",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 2231,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -1522,7 +1522,7 @@
   "VGC": {
     "name": "Viglacera",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 1832,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -1530,7 +1530,7 @@
   "VHC": {
     "name": "Vĩnh Hoàn",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 3971,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -1538,7 +1538,7 @@
   "VHM": {
     "name": "Vinhomes",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 2085,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -1546,7 +1546,7 @@
   "VIB": {
     "name": "VIB",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 1496,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -1554,7 +1554,7 @@
   "VIC": {
     "name": "Vingroup",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 3598,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -1562,7 +1562,7 @@
   "VIX": {
     "name": "VIX Sec",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 1453,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -1570,7 +1570,7 @@
   "VJC": {
     "name": "Vietjet",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 2381,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -1578,7 +1578,7 @@
   "VND": {
     "name": "VNDirect Sec",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 2175,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -1586,7 +1586,7 @@
   "VNM": {
     "name": "Vinamilk",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 3594,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -1594,7 +1594,7 @@
   "VOS": {
     "name": "Vosco",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 3972,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -1602,7 +1602,7 @@
   "VPB": {
     "name": "VPBank",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 2264,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -1610,7 +1610,7 @@
   "VPI": {
     "name": "Văn Phú Invest",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 2056,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -1618,7 +1618,7 @@
   "VRE": {
     "name": "Vincom Retail",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 2207,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -1626,7 +1626,7 @@
   "VSC": {
     "name": "Container VN",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 3599,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -1634,7 +1634,7 @@
   "VSH": {
     "name": "Vĩnh Sơn–Sông Hinh",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 3580,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -1642,7 +1642,7 @@
   "VTP": {
     "name": "Viettel Post",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 698,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -1650,7 +1650,7 @@
   "YEG": {
     "name": "Yeah1 Group",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 2061,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -1658,7 +1658,7 @@
   "TBC": {
     "name": "Thủy điện Thác Bà",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 3674,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -1666,7 +1666,7 @@
   "TMT": {
     "name": "Ô tô TMT",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 4066,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -1674,7 +1674,7 @@
   "VCG": {
     "name": "Vinaconex",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 1458,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -1682,7 +1682,7 @@
   "BVB": {
     "name": "Bản Việt Bank",
     "exchange": "UPCOM",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 113,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -1690,7 +1690,7 @@
   "KLB": {
     "name": "Kiên Long Bank",
     "exchange": "UPCOM",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 238,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -1698,7 +1698,7 @@
   "MCH": {
     "name": "Masan Consumer",
     "exchange": "UPCOM",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 250,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -1706,7 +1706,7 @@
   "NAB": {
     "name": "Nam Á Bank",
     "exchange": "UPCOM",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 700,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -1714,7 +1714,7 @@
   "NSC": {
     "name": "Giống cây trồng VN",
     "exchange": "UPCOM",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 3741,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -1722,7 +1722,7 @@
   "NT2": {
     "name": "NT2",
     "exchange": "UPCOM",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 2816,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -1730,7 +1730,7 @@
   "RAL": {
     "name": "Điện Quang",
     "exchange": "UPCOM",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 4046,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -1738,7 +1738,7 @@
   "TLG": {
     "name": "Thiên Long",
     "exchange": "UPCOM",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 3950,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -1746,7 +1746,7 @@
   "TRA": {
     "name": "Traphaco",
     "exchange": "UPCOM",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 3918,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -1754,7 +1754,7 @@
   "TRC": {
     "name": "Cao su Tây Ninh",
     "exchange": "UPCOM",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 3943,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -1762,7 +1762,7 @@
   "TYA": {
     "name": "Dệt Thành Công",
     "exchange": "UPCOM",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 4045,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -1770,7 +1770,7 @@
   "VAB": {
     "name": "Việt Á Bank",
     "exchange": "UPCOM",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 1353,
     "last_bar": "2026-12-31",
     "full_history": false
@@ -1778,7 +1778,7 @@
   "VBB": {
     "name": "VBB",
     "exchange": "UPCOM",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 117,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -1786,7 +1786,7 @@
   "VMD": {
     "name": "Vimedimex",
     "exchange": "UPCOM",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 3413,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -1794,7 +1794,7 @@
   "VNL": {
     "name": "Logistics VN",
     "exchange": "UPCOM",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 3428,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -1802,7 +1802,7 @@
   "VPS": {
     "name": "VPS Sec",
     "exchange": "UPCOM",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 2332,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -1810,7 +1810,7 @@
   "VTB": {
     "name": "Vietbank",
     "exchange": "UPCOM",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 3886,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -1818,7 +1818,7 @@
   "APC": {
     "name": "Chiếu xạ An Phú",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 4008,
     "last_bar": "2026-12-28",
     "full_history": false
@@ -1826,7 +1826,7 @@
   "BCG": {
     "name": "Bamboo Capital",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 2558,
     "last_bar": "2025-10-08",
     "full_history": false
@@ -1834,7 +1834,7 @@
   "CAV": {
     "name": "Cadivi",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 2235,
     "last_bar": "2024-07-17",
     "full_history": false
@@ -1842,7 +1842,7 @@
   "CEE": {
     "name": "Xây dựng hạ tầng CII",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 1197,
     "last_bar": "2022-07-21",
     "full_history": false
@@ -1860,7 +1860,7 @@
   "DAG": {
     "name": "Nhựa Đông Á",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 3495,
     "last_bar": "2024-08-14",
     "full_history": false
@@ -1868,7 +1868,7 @@
   "DTD": {
     "name": "Đầu tư Phát triển Thành Đạt",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 15,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -1876,7 +1876,7 @@
   "EMC": {
     "name": "Cơ điện Thủ Đức",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 1192,
     "last_bar": "2023-07-13",
     "full_history": false
@@ -1889,7 +1889,7 @@
   "GMC": {
     "name": "Garmex Sài Gòn",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 4486,
     "last_bar": "2026-12-31",
     "full_history": false
@@ -1897,7 +1897,7 @@
   "HAM": {
     "name": "Vật tư và Xây dựng Giao thông",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 637,
     "last_bar": "2026-12-31",
     "full_history": false
@@ -1905,7 +1905,7 @@
   "HAN": {
     "name": "Xây dựng Hà Nội",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 1422,
     "last_bar": "2026-12-29",
     "full_history": false
@@ -1913,7 +1913,7 @@
   "HBC": {
     "name": "Xây dựng Hòa Bình",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 4974,
     "last_bar": "2026-12-31",
     "full_history": false
@@ -1921,7 +1921,7 @@
   "HNG": {
     "name": "HAGL Agrico",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 2855,
     "last_bar": "2026-12-31",
     "full_history": false
@@ -1929,7 +1929,7 @@
   "HOT": {
     "name": "Du lịch Dịch vụ Hội An",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 1543,
     "last_bar": "2026-10-23",
     "full_history": false
@@ -1942,7 +1942,7 @@
   "HU3": {
     "name": "HUD3",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 3252,
     "last_bar": "2026-12-31",
     "full_history": false
@@ -1950,7 +1950,7 @@
   "HU4": {
     "name": "HUD4",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 2117,
     "last_bar": "2026-12-31",
     "full_history": false
@@ -1958,7 +1958,7 @@
   "HUT": {
     "name": "Tập đoàn Tasco",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 15,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -1971,7 +1971,7 @@
   "IDJ": {
     "name": "Đầu tư Chợ Lớn",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 15,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -1979,7 +1979,7 @@
   "ITA": {
     "name": "Tân Tạo",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 4450,
     "last_bar": "2024-09-25",
     "full_history": false
@@ -1987,7 +1987,7 @@
   "KPF": {
     "name": "Đầu tư Tài chính KPF",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 2141,
     "last_bar": "2025-02-25",
     "full_history": false
@@ -1995,7 +1995,7 @@
   "L14": {
     "name": "Licogi 14",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 15,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -2003,7 +2003,7 @@
   "L18": {
     "name": "Licogi 18",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 15,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -2011,7 +2011,7 @@
   "QNS": {
     "name": "Quảng Ngãi Sugar",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 2504,
     "last_bar": "2026-12-31",
     "full_history": false
@@ -2024,7 +2024,7 @@
   "THD": {
     "name": "Thaiholdings",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 15,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -2032,7 +2032,7 @@
   "UDC": {
     "name": "Urban Dev",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 4055,
     "last_bar": "2026-12-31",
     "full_history": false
@@ -2040,7 +2040,7 @@
   "VGI": {
     "name": "Viettel Global",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 2065,
     "last_bar": "2026-12-31",
     "full_history": false
@@ -2048,7 +2048,7 @@
   "ACE": {
     "name": "ACE Life",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 2485,
     "last_bar": "2026-12-29",
     "full_history": false
@@ -2056,7 +2056,7 @@
   "APS": {
     "name": "AP Securities",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 15,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -2064,7 +2064,7 @@
   "BBS": {
     "name": "Vicem Bút Sơn",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 3210,
     "last_bar": "2026-12-23",
     "full_history": false
@@ -2072,7 +2072,7 @@
   "BCC": {
     "name": "Xi măng Bỉm Sơn",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 15,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -2080,7 +2080,7 @@
   "BVS": {
     "name": "Bảo Việt Sec",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 15,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -2088,7 +2088,7 @@
   "CDN": {
     "name": "Cảng Đà Nẵng",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 15,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -2096,7 +2096,7 @@
   "CLH": {
     "name": "Xi măng La Hiên",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 13,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -2104,7 +2104,7 @@
   "DNM": {
     "name": "Dệt Nam Định",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 2353,
     "last_bar": "2026-12-23",
     "full_history": false
@@ -2112,7 +2112,7 @@
   "DPC": {
     "name": "Nhựa Đà Nẵng",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 2089,
     "last_bar": "2026-12-22",
     "full_history": false
@@ -2120,7 +2120,7 @@
   "GDW": {
     "name": "Cấp nước Gò Dầu",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 1701,
     "last_bar": "2026-12-17",
     "full_history": false
@@ -2133,7 +2133,7 @@
   "HBS": {
     "name": "HBS Sec",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 3307,
     "last_bar": "2026-08-28",
     "full_history": false
@@ -2141,7 +2141,7 @@
   "HHC": {
     "name": "Bánh kẹo Hải Hà",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 15,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -2149,7 +2149,7 @@
   "HLC": {
     "name": "TH Hà Nội",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 15,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -2157,7 +2157,7 @@
   "HPT": {
     "name": "HPT IT Services",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 1978,
     "last_bar": "2026-12-22",
     "full_history": false
@@ -2165,7 +2165,7 @@
   "HVT": {
     "name": "Hóa chất Việt Trì",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 15,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -2173,7 +2173,7 @@
   "IDC": {
     "name": "IDICO",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 15,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -2186,7 +2186,7 @@
   "LAS": {
     "name": "LASCO",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 15,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -2194,7 +2194,7 @@
   "LIG": {
     "name": "Licogi 13",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 15,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -2202,7 +2202,7 @@
   "MBS": {
     "name": "MB Sec",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 15,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -2210,7 +2210,7 @@
   "MIC": {
     "name": "Bảo hiểm Quân đội",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 3083,
     "last_bar": "2026-12-21",
     "full_history": false
@@ -2218,7 +2218,7 @@
   "NTP": {
     "name": "Nhựa Tiền Phong",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 14,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -2226,7 +2226,7 @@
   "NVB": {
     "name": "NCB",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 15,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -2234,7 +2234,7 @@
   "OCH": {
     "name": "Ocean Hospitality",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 15,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -2242,7 +2242,7 @@
   "ONE": {
     "name": "Truyền thông ONE",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 15,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -2250,7 +2250,7 @@
   "PHP": {
     "name": "Cảng Hải Phòng",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 2694,
     "last_bar": "2026-12-31",
     "full_history": false
@@ -2258,7 +2258,7 @@
   "PMC": {
     "name": "Dược PMC",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 3834,
     "last_bar": "2026-12-23",
     "full_history": false
@@ -2271,7 +2271,7 @@
   "POT": {
     "name": "Thiết bị Bưu điện",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 4293,
     "last_bar": "2026-12-28",
     "full_history": false
@@ -2279,7 +2279,7 @@
   "PVC": {
     "name": "PV Coating",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 15,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -2287,7 +2287,7 @@
   "PVI": {
     "name": "PVI Holdings",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 15,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -2295,7 +2295,7 @@
   "PVS": {
     "name": "PV Technical",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 15,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -2303,7 +2303,7 @@
   "QBS": {
     "name": "Sách Giáo dục",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 2491,
     "last_bar": "2026-12-25",
     "full_history": false
@@ -2311,7 +2311,7 @@
   "QNC": {
     "name": "Xi măng Quảng Ninh",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 3848,
     "last_bar": "2026-12-30",
     "full_history": false
@@ -2319,7 +2319,7 @@
   "S55": {
     "name": "S55",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 3976,
     "last_bar": "2026-12-17",
     "full_history": false
@@ -2327,7 +2327,7 @@
   "SHS": {
     "name": "SHS Sec",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 15,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -2335,7 +2335,7 @@
   "SLS": {
     "name": "Mía đường Sơn La",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 15,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -2343,7 +2343,7 @@
   "TDN": {
     "name": "Thép Đà Nẵng",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 2478,
     "last_bar": "2024-06-24",
     "full_history": false
@@ -2351,7 +2351,7 @@
   "THB": {
     "name": "Bia Thanh Hóa",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 2873,
     "last_bar": "2026-12-31",
     "full_history": false
@@ -2359,7 +2359,7 @@
   "TNG": {
     "name": "TNG Invest",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 15,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -2367,7 +2367,7 @@
   "TVD": {
     "name": "Than Vàng Danh",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 15,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -2375,7 +2375,7 @@
   "TVN": {
     "name": "Thép Việt",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 2524,
     "last_bar": "2026-12-31",
     "full_history": false
@@ -2383,7 +2383,7 @@
   "VCC": {
     "name": "Vicostone",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 3819,
     "last_bar": "2026-12-30",
     "full_history": false
@@ -2391,7 +2391,7 @@
   "VGS": {
     "name": "Thép VGS",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 15,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -2399,7 +2399,7 @@
   "VMI": {
     "name": "Máy thiết bị VN",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 778,
     "last_bar": "2022-09-16",
     "full_history": false
@@ -2407,7 +2407,7 @@
   "VNA": {
     "name": "Vinalines",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 4267,
     "last_bar": "2026-12-30",
     "full_history": false
@@ -2415,7 +2415,7 @@
   "VNR": {
     "name": "Tái BH VN",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 14,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -2423,7 +2423,7 @@
   "VSE": {
     "name": "Ứng dụng CN",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 1511,
     "last_bar": "2026-12-31",
     "full_history": false
@@ -2431,7 +2431,7 @@
   "VTC": {
     "name": "VTC Media",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 15,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -2439,7 +2439,7 @@
   "ACV": {
     "name": "ACV",
     "exchange": "UPCOM",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 2520,
     "last_bar": "2026-12-31",
     "full_history": false
@@ -2447,7 +2447,7 @@
   "BAB": {
     "name": "Bắc Á Bank",
     "exchange": "UPCOM",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 15,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -2455,7 +2455,7 @@
   "MML": {
     "name": "Masan MEATLife",
     "exchange": "UPCOM",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 1730,
     "last_bar": "2026-12-31",
     "full_history": false
@@ -2463,7 +2463,7 @@
   "MSR": {
     "name": "Masan Resources",
     "exchange": "UPCOM",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 2822,
     "last_bar": "2026-12-31",
     "full_history": false
@@ -2471,7 +2471,7 @@
   "OIL": {
     "name": "PVOIL",
     "exchange": "UPCOM",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 2204,
     "last_bar": "2026-12-31",
     "full_history": false
@@ -2479,7 +2479,7 @@
   "PGB": {
     "name": "Petrolimex Insurance",
     "exchange": "UPCOM",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 1498,
     "last_bar": "2026-12-31",
     "full_history": false
@@ -2487,7 +2487,7 @@
   "QTP": {
     "name": "Quảng Ninh Thermal",
     "exchange": "UPCOM",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 2319,
     "last_bar": "2026-12-31",
     "full_history": false
@@ -2495,7 +2495,7 @@
   "SGB": {
     "name": "Saigonbank",
     "exchange": "UPCOM",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 1546,
     "last_bar": "2026-12-31",
     "full_history": false
@@ -2503,7 +2503,7 @@
   "SNZ": {
     "name": "Sonadezi",
     "exchange": "UPCOM",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 2065,
     "last_bar": "2026-12-31",
     "full_history": false
@@ -2516,7 +2516,7 @@
   "VEA": {
     "name": "VEAM",
     "exchange": "UPCOM",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 2124,
     "last_bar": "2026-12-31",
     "full_history": false
@@ -2524,7 +2524,7 @@
   "VGT": {
     "name": "Vinatex",
     "exchange": "UPCOM",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 2477,
     "last_bar": "2026-12-31",
     "full_history": false
@@ -2532,7 +2532,7 @@
   "WSS": {
     "name": "WSS Sec",
     "exchange": "UPCOM",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 4079,
     "last_bar": "2026-12-28",
     "full_history": false
@@ -2540,7 +2540,7 @@
   "MSB": {
     "name": "Hàng Hải MSB",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 1461,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -2548,7 +2548,7 @@
   "SHI": {
     "name": "Sơn Hà International",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 4098,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -2556,7 +2556,7 @@
   "BAF": {
     "name": "BAF Việt Nam",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 1254,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -2564,7 +2564,7 @@
   "TNI": {
     "name": "Thành Nam Group",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 2322,
     "last_bar": "2026-12-31",
     "full_history": true
@@ -2572,7 +2572,7 @@
   "VC3": {
     "name": "Nam Mê Kông",
     "exchange": "HOSE",
-    "last_updated": "2027-01-01 07:10:34 UTC",
+    "last_updated": "2027-01-02 06:42:13 UTC",
     "candles_count": 15,
     "last_bar": "2026-12-31",
     "full_history": true
